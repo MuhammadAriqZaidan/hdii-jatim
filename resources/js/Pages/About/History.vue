@@ -23,7 +23,7 @@
             <div
                 class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8"
             >
-                <div class="bg-[#2264EB] p-10 rounded-xl shadow-lg">
+                <div class="bg-[#2264EB] p-10 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
                     <h2 class="text-3xl font-extrabold text-white mb-6">
                         Visi Kami
                     </h2>
@@ -36,7 +36,7 @@
                     </p>
                 </div>
                 <div
-                    class="bg-white border-2 border-[#2264EB] p-10 rounded-xl shadow-lg"
+                    class="bg-white border-2 border-[#2264EB] p-10 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
                 >
                     <h2 class="text-3xl font-extrabold text-gray-900 mb-6">
                         Misi Kami

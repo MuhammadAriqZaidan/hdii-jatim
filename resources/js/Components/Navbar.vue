@@ -6,7 +6,7 @@
         <!-- Logo -->
         <div class="shrink-0 flex items-center">
           <Link :href="route('home')">
-            <img src="/images/logo-hdii.png" alt="HDII Logo" class="h-12 w-auto" />
+            <img src="/images/logo-hdii.png" alt="HDII Logo" :class="['h-12 w-auto transition-all duration-300', !isScrolled ? 'invert brightness-0' : '']" />
           </Link>
         </div>
 

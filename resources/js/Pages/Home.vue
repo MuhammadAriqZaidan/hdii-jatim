@@ -75,22 +75,22 @@
         <h4 class="text-[#2264EB] font-bold tracking-widest uppercase mb-2 text-sm">PROGRAM UNGGULAN</h4>
         <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl lg:text-5xl mb-16">Kegiatan & Inisiatif</h2>
         
-        <div class="flex flex-wrap justify-center items-stretch gap-6 text-left">
-          <Card class="w-full md:w-[30%] max-w-sm p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-6xl mx-auto">
+          <Card class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
             <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">01</span>
             <h3 class="text-2xl font-bold text-gray-900 mb-4">Seminar & Workshop</h3>
             <p class="text-gray-600 flex-grow leading-relaxed">
               Program edukasi profesional untuk mengembangkan kompetensi desainer interior melalui seminar, workshop, dan pelatihan berkala.
             </p>
           </Card>
-          <Card class="w-full md:w-[30%] max-w-sm p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
+          <Card class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
             <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">02</span>
             <h3 class="text-2xl font-bold text-gray-900 mb-4">Kompetisi Desain</h3>
             <p class="text-gray-600 flex-grow leading-relaxed">
               Ajang kompetisi desain interior tingkat regional dan nasional untuk menunjukkan kreativitas dan inovasi anggota.
             </p>
           </Card>
-          <Card class="w-full md:w-[30%] max-w-sm p-8 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
+          <Card class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
             <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">03</span>
             <h3 class="text-2xl font-bold text-gray-900 mb-4">Networking & Kolaborasi</h3>
             <p class="text-gray-600 flex-grow leading-relaxed">

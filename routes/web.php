@@ -93,4 +93,8 @@ Route::middleware(['auth', \App\Http\Middleware\CheckAdmin::class])->prefix('adm
     Route::get('/users', [\App\Http\Controllers\AdminController::class, 'users'])->name('users');
     Route::get('/users/create', [\App\Http\Controllers\AdminController::class, 'createUser'])->name('users.create');
     Route::post('/users', [\App\Http\Controllers\AdminController::class, 'storeUser'])->name('users.store');
+    Route::get('/users/{user}', [\App\Http\Controllers\AdminController::class, 'showUser'])->name('users.show');
+    Route::post('/users/{user}/reset-password', [\App\Http\Controllers\AdminController::class, 'resetUserPassword'])->name('users.reset-password');
+    Route::post('/users/{user}/promote', [\App\Http\Controllers\AdminController::class, 'promoteToAdmin'])->name('users.promote');
+    Route::post('/users/{user}/revoke', [\App\Http\Controllers\AdminController::class, 'revokeAdmin'])->name('users.revoke');
 });

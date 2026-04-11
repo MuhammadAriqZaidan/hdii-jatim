@@ -89,9 +89,7 @@ class AdminController extends Controller
 
     public function users()
     {
-        $users = User::where('is_admin', true)
-            ->orWhere('is_sponsor', true)
-            ->get();
+        $users = User::all();
 
         return Inertia::render('Admin/Users', [
             'users' => $users
@@ -108,20 +106,63 @@ class AdminController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8',
-            'role' => 'required|in:Admin,Sponsor',
         ]);
+
+        $defaultPassword = 'HDII98765432PW';
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'is_admin' => $request->role === 'Admin',
-            'is_sponsor' => $request->role === 'Sponsor',
-            'is_default_password' => false,
+            'password' => Hash::make($defaultPassword),
+            'is_admin' => false,
+            'is_sponsor' => true,
+            'is_default_password' => true,
             'is_paid' => true,
+            'registration_step' => 'template',
         ]);
 
-        return redirect()->route('admin.users')->with('success', 'User ' . $user->name . ' berhasil ditambahkan sebagai ' . $request->role . '.');
+        return redirect()->route('admin.users')->with('success', 'User ' . $user->name . ' berhasil ditambahkan sebagai Sponsor. Password default adalah HDII98765432PW.');
+    }
+
+    public function showUser(User $user)
+    {
+        return Inertia::render('Admin/UserDetail', [
+            'detailUser' => $user->load('events')
+        ]);
+    }
+
+    public function resetUserPassword(Request $request, User $user)
+    {
+        $defaultPassword = 'HDII98765432PW';
+        
+        $user->forceFill([
+            'password' => Hash::make($defaultPassword),
+            'is_default_password' => true,
+        ])->save();
+
+        return redirect()->back()->with('success', "Password untuk {$user->name} berhasil direset ke password default: {$defaultPassword}");
+    }
+
+    public function promoteToAdmin(Request $request, User $user)
+    {
+        if (!$user->member_number) {
+            return redirect()->back()->with('error', 'Akun member harus diverifikasi (memiliki Nomor Anggota) terlebih dahulu sebelum dapat dipromosikan menjadi Admin.');
+        }
+
+        $user->forceFill([
+            'is_admin' => true,
+            'is_paid' => true,
+        ])->save();
+
+        return redirect()->back()->with('success', "Akun {$user->name} berhasil dipromosikan menjadi Admin.");
+    }
+
+    public function revokeAdmin(Request $request, User $user)
+    {
+        $user->forceFill([
+            'is_admin' => false,
+        ])->save();
+
+        return redirect()->back()->with('success', "Status Admin pada akun {$user->name} berhasil dicabut.");
     }
 }

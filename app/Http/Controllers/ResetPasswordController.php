@@ -16,12 +16,6 @@ class ResetPasswordController extends Controller
         if (!$user || !$user->is_default_password) {
             return redirect('/');
         }
-        if ($user->is_admin) {
-            return redirect('/admin/dashboard');
-        }
-        if ($user->is_sponsor) {
-            return redirect('/sponsor/dashboard');
-        }
 
         return Inertia::render('Auth/ResetPassword');
     }
@@ -31,12 +25,6 @@ class ResetPasswordController extends Controller
         $user = Auth::user();
         if (!$user || !$user->is_default_password) {
             return redirect('/');
-        }
-        if ($user->is_admin) {
-            return redirect('/admin/dashboard');
-        }
-        if ($user->is_sponsor) {
-            return redirect('/sponsor/dashboard');
         }
 
         $request->validate([

@@ -22,8 +22,8 @@
               Keanggotaan
             </Link>
 
-            <Link :href="route('admin.users')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Sistem User
+            <Link :href="route('admin.users')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium flex items-center">
+              Data Akun
             </Link>
           </nav>
         </div>
@@ -66,7 +66,7 @@
                     </span>
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <Link :href="route('admin.registrants.detail', reg.id)" class="text-[#2264EB] hover:text-blue-900 font-bold bg-blue-50 px-4 py-2 rounded-lg border border-blue-100 transition-all hover:bg-blue-100">
+                    <Link :href="route('admin.registrants.detail', reg.id)" class="px-4 py-2 bg-[#2264EB] text-white font-bold rounded-lg hover:bg-blue-800 transition shadow-sm inline-block">
                       Detail
                     </Link>
                   </td>

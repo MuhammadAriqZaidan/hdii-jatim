@@ -4,9 +4,12 @@
       <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
         
         <div class="mb-8">
-          <Link :href="route('admin.users')" class="text-[#2264EB] hover:underline font-bold mb-4 inline-block">&larr; Kembali ke Daftar Sistem User</Link>
-          <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight mt-2">Tambah User Baru</h2>
-          <p class="mt-2 text-sm text-gray-600">Buat akun untuk digunakan oleh Admin atau Sponsor.</p>
+          <Link :href="route('admin.users')" class="px-4 py-2 bg-[#2264EB] text-white font-bold rounded-lg hover:bg-blue-800 transition flex items-center shadow-sm w-fit">
+            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            Kembali ke Data Akun
+          </Link>
+          <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight mt-2">Tambah Data Akun Sponsor</h2>
+          <p class="mt-2 text-sm text-gray-600">Password default (HDII98765432PW) otomatis diberikan untuk direset oleh Sponsor setelah login pertama.</p>
         </div>
 
         <Card class="p-6">
@@ -42,40 +45,13 @@
                 <InputError class="mt-2" :message="form.errors.email" />
               </div>
 
-              <div>
-                <InputLabel for="password" value="Password" />
-                <TextInput
-                  id="password"
-                  v-model="form.password"
-                  type="password"
-                  class="mt-1 block w-full"
-                  required
-                  autocomplete="new-password"
-                  placeholder="Minimal 8 karakter"
-                />
-                <InputError class="mt-2" :message="form.errors.password" />
-              </div>
 
-              <div>
-                <InputLabel for="role" value="Pilih Role (Hak Akses)" />
-                <select
-                  id="role"
-                  v-model="form.role"
-                  class="mt-1 block w-full border-gray-300 focus:border-[#2264EB] focus:ring-[#2264EB] rounded-md shadow-sm"
-                  required
-                >
-                  <option value="" disabled>-- Pilih Role --</option>
-                  <option value="Admin">Admin</option>
-                  <option value="Sponsor">Sponsor</option>
-                </select>
-                <InputError class="mt-2" :message="form.errors.role" />
-              </div>
 
             </div>
 
             <div class="flex items-center justify-end mt-8">
               <Button type="submit" class="ml-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                Simpan User Baru
+                Simpan Akun Sponsor
               </Button>
             </div>
           </form>
@@ -98,13 +74,9 @@ import Button from '@/Components/Button.vue';
 const form = useForm({
     name: '',
     email: '',
-    password: '',
-    role: '',
 });
 
 const submit = () => {
-    form.post(route('admin.users.store'), {
-        onFinish: () => form.reset('password'),
-    });
+    form.post(route('admin.users.store'));
 };
 </script>

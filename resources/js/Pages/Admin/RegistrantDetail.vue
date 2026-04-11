@@ -5,8 +5,8 @@
         
         <!-- Header & Breadcrumbs -->
         <div class="mb-8">
-           <nav class="flex mb-4 text-sm text-gray-500" aria-label="Breadcrumb">
-              <Link :href="route('admin.registrants')" class="hover:text-[#2264EB] flex items-center">
+           <nav class="flex text-sm text-gray-500" aria-label="Breadcrumb">
+              <Link :href="route('admin.registrants')" class="px-4 py-2 bg-[#2264EB] text-white font-bold rounded-lg hover:bg-blue-800 transition flex items-center shadow-sm">
                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                  Kembali ke Daftar Pendaftar
               </Link>
@@ -141,7 +141,7 @@
                           />
                           <Button 
                              type="submit" 
-                             class="bg-[#2264EB] hover:bg-blue-700 px-6"
+                             class="bg-green-600 hover:bg-green-700 px-6 shadow-sm transition-all"
                              :disabled="verificationForm.processing"
                           >
                              {{ verificationForm.processing ? 'Memproses...' : 'Verifikasi Sekarang' }}

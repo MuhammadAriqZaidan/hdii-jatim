@@ -64,7 +64,7 @@
 
           <!-- Login Button -->
           <div v-if="$page.props.auth.user" class="flex items-center space-x-4">
-             <Link :href="route('dashboard')">
+             <Link :href="dashboardRoute">
                 <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm', isScrolled ? 'bg-green-600 text-white hover:bg-green-700' : 'bg-white text-green-700 hover:bg-gray-100']">
                   Dashboard
                 </button>
@@ -121,7 +121,7 @@
         </div>
 
         <div v-if="$page.props.auth.user" class="border-t border-gray-200 pt-4 mt-2">
-            <Link :href="route('dashboard')" class="block pl-3 pr-4 py-3 border-l-4 border-green-500 text-base font-bold text-green-700 bg-green-50 hover:bg-green-100">Dashboard</Link>
+            <Link :href="dashboardRoute" class="block pl-3 pr-4 py-3 border-l-4 border-green-500 text-base font-bold text-green-700 bg-green-50 hover:bg-green-100">Dashboard</Link>
             <Link :href="route('logout')" method="post" as="button" class="w-full text-left block pl-3 pr-4 py-3 border-l-4 border-transparent text-base font-medium text-red-600 hover:bg-red-50 hover:border-red-300">Logout</Link>
         </div>
         <Link v-else :href="route('login')" class="block pl-3 pr-4 py-3 border-l-4 border-[#2264EB] text-base font-bold text-[#2264EB] bg-blue-50 hover:bg-blue-100 mt-4">Login Anggota</Link>
@@ -132,9 +132,19 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
-import { Link } from '@inertiajs/vue3';
+import { ref, onMounted, onUnmounted, computed } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
+
+const page = usePage();
+
+const dashboardRoute = computed(() => {
+    const user = page.props.auth.user;
+    if (!user) return route('login');
+    if (user.is_admin) return route('admin.dashboard');
+    if (user.is_sponsor) return route('sponsor.dashboard');
+    return route('dashboard');
+});
 
 const showTentang = ref(false);
 const showMembership = ref(false);

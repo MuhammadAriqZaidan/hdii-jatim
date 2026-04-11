@@ -15,6 +15,12 @@ class DashboardController extends Controller
         if (!$user) {
             return redirect('/login');
         }
+        if ($user->is_admin) {
+            return redirect('/admin/dashboard');
+        }
+        if ($user->is_sponsor) {
+            return redirect('/sponsor/dashboard');
+        }
         if ($user->is_default_password) {
             return redirect('/reset-password');
         }

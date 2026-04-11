@@ -16,6 +16,22 @@ class SponsorController extends Controller
         ]);
     }
 
+    public function updateProfile(Request $request)
+    {
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'company_name' => 'required|string|max:255',
+            'phone' => 'nullable|string|max:20',
+            'city' => 'nullable|string|max:255',
+        ]);
+
+        $user->update($validated);
+
+        return redirect()->back()->with('success', 'Profil Perusahaan berhasil diperbarui!');
+    }
+
     public function packages()
     {
         return Inertia::render('Sponsor/Packages');

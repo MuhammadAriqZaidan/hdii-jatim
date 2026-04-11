@@ -76,6 +76,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', \App\Http\Middleware\CheckSponsor::class])->prefix('sponsor')->name('sponsor.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\SponsorController::class, 'dashboard'])->name('dashboard');
+    Route::post('/dashboard/profile', [\App\Http\Controllers\SponsorController::class, 'updateProfile'])->name('profile.update');
     Route::get('/packages', [\App\Http\Controllers\SponsorController::class, 'packages'])->name('packages');
     Route::get('/events', [\App\Http\Controllers\SponsorController::class, 'events'])->name('events');
     Route::get('/events/{event}/payment', [\App\Http\Controllers\SponsorController::class, 'eventPayment'])->name('events.payment');
@@ -84,8 +85,12 @@ Route::middleware(['auth', \App\Http\Middleware\CheckSponsor::class])->prefix('s
 
 Route::middleware(['auth', \App\Http\Middleware\CheckAdmin::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
+    Route::post('/dashboard/profile', [\App\Http\Controllers\AdminController::class, 'updateProfile'])->name('profile.update');
     Route::get('/registrants', [\App\Http\Controllers\AdminController::class, 'registrants'])->name('registrants');
     Route::get('/registrants/{user}', [\App\Http\Controllers\AdminController::class, 'registrantDetail'])->name('registrants.detail');
     Route::post('/registrants/{user}/verify', [\App\Http\Controllers\AdminController::class, 'verifyMember'])->name('registrants.verify');
     Route::get('/members', [\App\Http\Controllers\AdminController::class, 'members'])->name('members');
+    Route::get('/users', [\App\Http\Controllers\AdminController::class, 'users'])->name('users');
+    Route::get('/users/create', [\App\Http\Controllers\AdminController::class, 'createUser'])->name('users.create');
+    Route::post('/users', [\App\Http\Controllers\AdminController::class, 'storeUser'])->name('users.store');
 });

@@ -27,20 +27,20 @@ class AuthController extends Controller
             
             $user = Auth::user();
 
-            if ($user->is_default_password) {
-                return redirect()->intended('/reset-password');
-            }
-
-            if (!$user->is_paid) {
-                return redirect()->intended('/payment');
-            }
-
             if ($user->is_admin) {
                 return redirect()->intended('/admin/dashboard');
             }
 
             if ($user->is_sponsor) {
                 return redirect()->intended('/sponsor/dashboard');
+            }
+
+            if ($user->is_default_password) {
+                return redirect()->intended('/reset-password');
+            }
+
+            if (!$user->is_paid) {
+                return redirect()->intended('/payment');
             }
 
             return redirect()->intended('/dashboard');

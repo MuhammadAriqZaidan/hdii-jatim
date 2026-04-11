@@ -14,6 +14,12 @@ class PaymentController extends Controller
         if (!$user || $user->is_default_password) {
             return redirect('/');
         }
+        if ($user->is_admin) {
+            return redirect('/admin/dashboard');
+        }
+        if ($user->is_sponsor) {
+            return redirect('/sponsor/dashboard');
+        }
         if ($user->is_paid) {
             return redirect('/dashboard');
         }
@@ -26,6 +32,12 @@ class PaymentController extends Controller
         $user = Auth::user();
         if (!$user || $user->is_default_password) {
             return redirect('/');
+        }
+        if ($user->is_admin) {
+            return redirect('/admin/dashboard');
+        }
+        if ($user->is_sponsor) {
+            return redirect('/sponsor/dashboard');
         }
 
         if (!$user->is_paid) {
@@ -43,6 +55,12 @@ class PaymentController extends Controller
         $user = Auth::user();
         if (!$user || !$user->is_paid) {
             return redirect('/');
+        }
+        if ($user->is_admin) {
+            return redirect('/admin/dashboard');
+        }
+        if ($user->is_sponsor) {
+            return redirect('/sponsor/dashboard');
         }
         
         return Inertia::render('Payment/Verified');

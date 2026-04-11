@@ -1,5 +1,5 @@
 <template>
-  <AppLayout>
+  <AppLayout :hide-navbar="true" :hide-footer="true">
     <div class="py-16 bg-gray-50 flex items-center justify-center min-h-[70vh]">
       <div class="max-w-md w-full px-4">
         <Card class="p-8 shadow-xl border-t-4 border-[#2264EB]">

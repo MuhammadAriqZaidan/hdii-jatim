@@ -30,24 +30,13 @@
         </div>
 
         <div class="rounded-xl overflow-hidden mb-12 shadow-lg border border-gray-100 bg-gray-50 aspect-video flex items-center justify-center">
-          <img :src="event.image" :alt="event.title" class="w-full h-full object-cover" />
+          <img v-if="event.image" :src="event.image" :alt="event.title" class="w-full h-full object-cover" />
+          <div v-else class="text-gray-400 font-medium">Gambar Tidak Tersedia</div>
         </div>
         
         <!-- Content -->
         <article class="prose prose-lg px-2 max-w-none text-gray-700 leading-relaxed space-y-6">
-          <p class="text-xl font-medium text-gray-800">{{ event.longDesc }}</p>
-          
-          <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mt-8 mb-6">
-             <h3 class="font-bold text-gray-900 text-lg mb-3">📝 Syarat & Ketentuan Umum:</h3>
-             <ul class="list-disc pl-5 space-y-2 text-sm">
-                <li>Terbuka untuk desainer interior profesional, mahasiswa, maupun umum (sesuai kategori kompetisi).</li>
-                <li>Setiap desain harus menyertakan konsep orisinal, gambar kerja detail, dan visualisasi 3D rendering.</li>
-                <li>Format karya harus dikumpulkan melalui panel digital A2 dengan spesifikasi teknis tinggi (minimal resolusi 300dpi).</li>
-                <li>Pemenang akan mempresentasikan langsung hasil karyanya di hadapan juri di acara final.</li>
-             </ul>
-          </div>
-          
-          <p>Buktikan kemampuan Anda di ajang prestise ini! Karya yang masuk akan dinilai oleh panel juri kehormatan yang terdiri dari akademisi senior, desainer papan atas tingkat nasional, serta perwakilan dari industri konstruksi terkait.</p>
+          <p class="text-xl font-medium text-gray-800">{{ event.description }}</p>
         </article>
       </div>
     </div>
@@ -61,40 +50,13 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
-const props = defineProps({
-  slug: String
-});
-
-const competitions = [
-  {
-    title: "HDII Design Award 2026",
-    slug: "hdii-design-award-2026",
-    date: "1-30 Juni 2026",
-    location: "Online",
-    image: "/images/kompetisi/hdii_award.jpg",
-    longDesc: "Kompetisi bergengsi tahunan yang diadakan oleh HDII untuk menemukan karya desain interior terbaik dari seluruh Indonesia. Pendaftaran dibuka mulai 1 Mei 2026. Kategori prestise ini meliputi Hunian, Area Komersial, Fasilitas Publik, serta Ruang Residensial Mikro."
-  },
-  {
-    title: "Lomba Desain Interior Muda",
-    slug: "lomba-desain-interior-muda",
-    date: "15 Juli 2026",
-    location: "Surabaya",
-    image: "/images/kompetisi/lomba_muda.jpg",
-    longDesc: "Khusus untuk desainer di bawah 30 tahun. Tema: 'Hunian Minimalis Modern'. Membuka ruang eksplorasi desain ruangan dengan footprint terbatas. Peserta wajib mengirimkan portofolio, moodboard komprehensif, dan gambar kerja sebelum batas waktu pengumpulan."
-  },
-  {
-    title: "Inovasi Desain Ramah Lingkungan",
-    slug: "inovasi-desain-ramah-lingkungan",
-    date: "20 Agustus 2026",
-    location: "Virtual",
-    image: "/images/kompetisi/inovasi_lingkungan.jpg",
-    longDesc: "Kompetisi hijau yang secara spesifik mengutamakan penggunaan material daur ulang, minim emisi (low VOCs), dan memanfaatkan cahaya alami untuk mendukung efisiensi operasional. Pemenang akan mendapatkan fasilitas pembinaan berkelanjutan dari biro desain ternama."
+defineProps({
+  event: {
+    type: Object,
+    required: true,
   }
-];
-
-const event = computed(() => competitions.find(a => a.slug === props.slug));
+});
 </script>

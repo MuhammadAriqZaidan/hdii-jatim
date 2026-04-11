@@ -30,14 +30,13 @@
         </div>
 
         <div class="rounded-xl overflow-hidden mb-12 shadow-lg border border-gray-100 bg-gray-50 aspect-video flex items-center justify-center">
-          <img :src="event.image" :alt="event.title" class="w-full h-full object-cover" />
+          <img v-if="event.image" :src="event.image" :alt="event.title" class="w-full h-full object-cover" />
+          <div v-else class="text-gray-400 font-medium">Gambar Tidak Tersedia</div>
         </div>
         
         <!-- Content -->
         <article class="prose prose-lg px-2 max-w-none text-gray-700 leading-relaxed space-y-6">
-          <p class="text-xl font-medium text-gray-800">{{ event.longDesc }}</p>
-          <p>Acara ini merupakan salah satu program strategis organisasi yang bertujuan untuk meningkatkan kapasitas profesional serta menjalin sinergi antar sesama praktisi desain interior. Para peserta diharapkan dapat membangun jejaring yang kuat, saling bertukar pengalaman profesional, dan menyerap tren-tren terbaru di industri ini.</p>
-          <p>Bagi Anda yang berhalangan hadir secara tatap muka, beberapa kegiatan akan disiarkan secara langsung dan materi terkait akan didistribusikan melalui platform resmi HDII Jawa Timur. Jangan lewatkan kesempatan emas ini dan segera konfirmasikan kehadiran Anda!</p>
+          <p class="text-xl font-medium text-gray-800">{{ event.description }}</p>
         </article>
       </div>
     </div>
@@ -51,40 +50,13 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
-const props = defineProps({
-  slug: String
-});
-
-const activities = [
-  {
-    title: "Seminar Desain Interior 2026",
-    slug: "seminar-desain-interior-2026",
-    date: "15 Maret 2026",
-    location: "Surabaya",
-    image: "/images/kegiatan/seminar.jpg",
-    longDesc: "Seminar tahunan yang menghadirkan praktisi terkemuka membahas tren desain berkelanjutan, material ramah lingkungan, dan digitalisasi dalam desain interior. Acara ini terbuka untuk umum dan anggota HDII."
-  },
-  {
-    title: "Workshop Digital Rendering",
-    slug: "workshop-digital-rendering",
-    date: "10 April 2026",
-    location: "Online",
-    image: "/images/kegiatan/workshop.jpg",
-    longDesc: "Pelajari teknik rendering 3D menggunakan software SketchUp, V-Ray, dan Enscape. Workshop interaktif dengan studi kasus proyek nyata."
-  },
-  {
-    title: "Diskusi Profesi: Etika Desainer",
-    slug: "diskusi-profesi-etika-desainer",
-    date: "5 Mei 2026",
-    location: "Malang",
-    image: "/images/kegiatan/diskusi.jpg",
-    longDesc: "Forum diskusi mengenai kode etik profesi, tanggung jawab sosial desainer interior, serta penyelesaian sengketa klien-kontraktor."
+defineProps({
+  event: {
+    type: Object,
+    required: true,
   }
-];
-
-const event = computed(() => activities.find(a => a.slug === props.slug));
+});
 </script>

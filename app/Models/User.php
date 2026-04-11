@@ -20,9 +20,47 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'institution',
         'email',
         'password',
+        'is_default_password',
+        'is_paid',
+        'registration_step',
+        'phone',
+        'city',
+        'membership_type',
+        'education',
+        'experience',
+        'portfolio_link',
+        'doc_link',
+        'extra_message',
+        'ska_status',
+        'ska_application_date',
+        'is_sponsor',
+        'company_name',
+        'is_admin',
+        'member_number',
     ];
+
+    /**
+     * Get the events the user has participated in.
+     */
+    public function events()
+    {
+        return $this->belongsToMany(Event::class)
+                    ->withPivot('status', 'participated_at')
+                    ->withTimestamps();
+    }
+
+    /**
+     * Get the events the user has sponsored.
+     */
+    public function sponsoredEvents()
+    {
+        return $this->belongsToMany(Event::class, 'event_sponsor')
+                    ->withPivot('status', 'registered_at')
+                    ->withTimestamps();
+    }
 
     /**
      * The attributes that should be hidden for serialization.

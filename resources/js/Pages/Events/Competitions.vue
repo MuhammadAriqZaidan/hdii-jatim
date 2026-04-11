@@ -36,7 +36,7 @@
                </div>
                
                <p class="text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
-                 {{ event.desc }}
+                 {{ event.description?.length > 120 ? event.description.substring(0, 120) + '...' : event.description }}
                </p>
             </div>
             </Card>
@@ -54,30 +54,10 @@ import Card from '@/Components/Card.vue';
 import { ClockIcon, MapPinIcon, TrophyIcon } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
 
-const competitions = [
-  {
-    title: "HDII Design Award 2026",
-    slug: "hdii-design-award-2026",
-    date: "1-30 Juni 2026",
-    location: "Online",
-    desc: "Kompetisi desain interior tingkat nasional.",
-    image: "/images/kompetisi/hdii_award.jpg"
-  },
-  {
-    title: "Lomba Desain Interior Muda",
-    slug: "lomba-desain-interior-muda",
-    date: "15 Juli 2026",
-    location: "Surabaya",
-    desc: "Kategori desain hunian minimalis.",
-    image: "/images/kompetisi/lomba_muda.jpg"
-  },
-  {
-    title: "Inovasi Desain Ramah Lingkungan",
-    slug: "inovasi-desain-ramah-lingkungan",
-    date: "20 Agustus 2026",
-    location: "Virtual",
-    desc: "Desain dengan material daur ulang.",
-    image: "/images/kompetisi/inovasi_lingkungan.jpg"
+defineProps({
+  competitions: {
+    type: Array,
+    required: true,
   }
-];
+});
 </script>

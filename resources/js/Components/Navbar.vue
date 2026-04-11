@@ -63,11 +63,23 @@
           </div>
 
           <!-- Login Button -->
-          <Link :href="route('login')">
-             <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm', isScrolled ? 'bg-[#2264EB] text-white hover:bg-blue-800' : 'bg-white text-gray-900 hover:bg-gray-200']">
-               Login
-             </button>
-          </Link>
+          <div v-if="$page.props.auth.user" class="flex items-center space-x-4">
+             <Link :href="route('dashboard')">
+                <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm', isScrolled ? 'bg-green-600 text-white hover:bg-green-700' : 'bg-white text-green-700 hover:bg-gray-100']">
+                  Dashboard
+                </button>
+             </Link>
+             <Link :href="route('logout')" method="post" as="button" :class="['text-sm font-semibold transition drop-shadow-md', isScrolled ? 'text-gray-900 hover:text-red-600' : 'text-white hover:text-red-300']">
+                Logout
+             </Link>
+          </div>
+          <template v-else>
+             <Link :href="route('login')">
+                <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm', isScrolled ? 'bg-[#2264EB] text-white hover:bg-blue-800' : 'bg-white text-gray-900 hover:bg-gray-200']">
+                  Login
+                </button>
+             </Link>
+          </template>
           
         </div>
 
@@ -108,7 +120,12 @@
           <Link :href="route('events.competitions')" class="block pr-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-800">Kalender Kompetisi</Link>
         </div>
 
-        <Link :href="route('login')" class="block pl-3 pr-4 py-3 border-l-4 border-[#2264EB] text-base font-bold text-[#2264EB] bg-blue-50 hover:bg-blue-100 mt-4">Login Anggota</Link>
+        <div v-if="$page.props.auth.user" class="border-t border-gray-200 pt-4 mt-2">
+            <Link :href="route('dashboard')" class="block pl-3 pr-4 py-3 border-l-4 border-green-500 text-base font-bold text-green-700 bg-green-50 hover:bg-green-100">Dashboard</Link>
+            <Link :href="route('logout')" method="post" as="button" class="w-full text-left block pl-3 pr-4 py-3 border-l-4 border-transparent text-base font-medium text-red-600 hover:bg-red-50 hover:border-red-300">Logout</Link>
+        </div>
+        <Link v-else :href="route('login')" class="block pl-3 pr-4 py-3 border-l-4 border-[#2264EB] text-base font-bold text-[#2264EB] bg-blue-50 hover:bg-blue-100 mt-4">Login Anggota</Link>
+
       </div>
     </div>
   </nav>

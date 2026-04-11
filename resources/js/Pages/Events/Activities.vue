@@ -36,7 +36,7 @@
                </div>
                
                <p class="text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
-                 {{ event.desc }}
+                 {{ event.description?.length > 120 ? event.description.substring(0, 120) + '...' : event.description }}
                </p>
             </div>
             </Card>
@@ -54,30 +54,10 @@ import Card from '@/Components/Card.vue';
 import { CalendarIcon, MapPinIcon, CalendarDaysIcon } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
 
-const activities = [
-  {
-    title: "Seminar Desain Interior 2026",
-    slug: "seminar-desain-interior-2026",
-    date: "15 Maret 2026",
-    location: "Surabaya",
-    desc: "Membahas tren desain berkelanjutan.",
-    image: "/images/kegiatan/seminar.jpg"
-  },
-  {
-    title: "Workshop Digital Rendering",
-    slug: "workshop-digital-rendering",
-    date: "10 April 2026",
-    location: "Online",
-    desc: "Pelajari teknik rendering 3D dengan software terkini.",
-    image: "/images/kegiatan/workshop.jpg"
-  },
-  {
-    title: "Diskusi Profesi: Etika Desainer",
-    slug: "diskusi-profesi-etika-desainer",
-    date: "5 Mei 2026",
-    location: "Malang",
-    desc: "Etika dan tanggung jawab profesi.",
-    image: "/images/kegiatan/diskusi.jpg"
+defineProps({
+  activities: {
+    type: Array,
+    required: true,
   }
-];
+});
 </script>

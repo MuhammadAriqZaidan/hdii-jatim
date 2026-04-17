@@ -1,5 +1,6 @@
 <template>
-    <AppLayout>
+  <Head title="Sejarah" />
+  <AppLayout>
         <!-- Header -->
         <div
             class="relative bg-cover bg-center text-center border-b-[8px] border-[#2264EB]"
@@ -103,7 +104,8 @@
     </AppLayout>
 </template>
 
-<script setup>
+<script setup> 
+import { Head } from '@inertiajs/vue3';
 import AppLayout from "@/Layouts/AppLayout.vue";
 import SectionHeader from "@/Components/SectionHeader.vue";
 

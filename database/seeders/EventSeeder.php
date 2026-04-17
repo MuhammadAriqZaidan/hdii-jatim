@@ -17,7 +17,7 @@ class EventSeeder extends Seeder
             [
                 'title' => 'Seminar Desain Interior 2026',
                 'slug' => 'seminar-desain-interior-2026',
-                'type' => 'activity',
+                'type' => 'kegiatan',
                 'date' => '2026-03-15',
                 'location' => 'Surabaya',
                 'description' => 'Seminar membahas tren desain interior terbaru pasca era modern.',
@@ -27,7 +27,7 @@ class EventSeeder extends Seeder
             [
                 'title' => 'Workshop Digital Rendering',
                 'slug' => 'workshop-digital-rendering',
-                'type' => 'activity',
+                'type' => 'kegiatan',
                 'date' => '2026-04-10',
                 'location' => 'Online',
                 'description' => 'Workshop teknis menggunakan software rendering populer di industri.',
@@ -37,7 +37,7 @@ class EventSeeder extends Seeder
             [
                 'title' => 'Diskusi Profesi: Etika Desainer',
                 'slug' => 'diskusi-profesi-etika-desainer',
-                'type' => 'activity',
+                'type' => 'kegiatan',
                 'date' => '2026-05-05',
                 'location' => 'Malang',
                 'description' => 'Diskusi santai namun mendalam mengenai etika profesi desain interior.',
@@ -49,7 +49,7 @@ class EventSeeder extends Seeder
             [
                 'title' => 'HDII Design Award 2026',
                 'slug' => 'hdii-design-award-2026',
-                'type' => 'competition',
+                'type' => 'kompetisi',
                 'date' => '2026-06-01',
                 'location' => 'Online',
                 'description' => 'Ajang penghargaan bergengsi bagi desainer interior se-Jawa Timur.',
@@ -59,7 +59,7 @@ class EventSeeder extends Seeder
             [
                 'title' => 'Lomba Desain Interior Muda',
                 'slug' => 'lomba-desain-interior-muda',
-                'type' => 'competition',
+                'type' => 'kompetisi',
                 'date' => '2026-07-15',
                 'location' => 'Surabaya',
                 'description' => 'Kompetisi yang dikhususkan bagi mahasiswa dan desainer baru.',
@@ -69,7 +69,7 @@ class EventSeeder extends Seeder
             [
                 'title' => 'Inovasi Desain Ramah Lingkungan',
                 'slug' => 'inovasi-desain-ramah-lingkungan',
-                'type' => 'competition',
+                'type' => 'kompetisi',
                 'date' => '2026-08-20',
                 'location' => 'Virtual',
                 'description' => 'Lomba merancang ruang berkonsep green-design tanpa mengurangi estetika.',

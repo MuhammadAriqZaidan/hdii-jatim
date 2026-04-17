@@ -21,7 +21,7 @@ class PaymentController extends Controller
             return redirect('/sponsor/dashboard');
         }
         if ($user->is_paid) {
-            return redirect('/dashboard');
+            return redirect('/member/dashboard');
         }
 
         return Inertia::render('Payment/Index');

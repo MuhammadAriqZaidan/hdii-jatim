@@ -1,4 +1,5 @@
 <template>
+  <Head title="Home" />
   <AppLayout>
     <!-- Jumbotron Section -->
     <div class="relative overflow-hidden bg-cover bg-center" style="background-image: url('/images/jumbotron.jpg');">
@@ -131,14 +132,18 @@
             <div class="w-full">
               <h4 class="text-sm font-bold text-gray-400 tracking-widest uppercase mb-8">Platinum Sponsor</h4>
               <div class="flex flex-wrap justify-center gap-10 md:gap-20">
-                 <a href="https://arkamaya.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/arkamaya.png" alt="Arkamaya Group" class="w-40 md:w-56 h-24 md:h-32 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-4 text-sm font-bold text-gray-800">Arkamaya Group</span>
-                 </a>
-                 <a href="https://artorgs.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/artorg.png" alt="Artorgs" class="w-40 md:w-56 h-24 md:h-32 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-4 text-sm font-bold text-gray-800">Artorgs</span>
-                 </a>
+                 <component 
+                    :is="sponsor.is_placeholder ? 'div' : 'a'" 
+                    v-for="(sponsor, index) in platinumSponsors" 
+                    :key="'plat-'+index"
+                    :href="!sponsor.is_placeholder ? (sponsor.sponsor_promo_link || route('sponsor.packages')) : undefined" 
+                    :target="!sponsor.is_placeholder && sponsor.sponsor_promo_link ? '_blank' : undefined"
+                    class="group flex flex-col items-center"
+                    :class="{'cursor-default': sponsor.is_placeholder}"
+                 >
+                    <img :src="sponsor.logo" :alt="sponsor.name" class="w-40 md:w-56 h-24 md:h-32 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" :class="{'opacity-50': sponsor.is_placeholder}" />
+                    <span class="mt-4 text-sm font-bold text-gray-800" :class="{'text-gray-400': sponsor.is_placeholder}">{{ sponsor.name }}</span>
+                 </component>
               </div>
             </div>
 
@@ -146,18 +151,18 @@
             <div class="w-full">
               <h4 class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-6">Gold Sponsor</h4>
               <div class="flex flex-wrap justify-center gap-8 md:gap-16">
-                 <a href="https://duma.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/duma.png" alt="Duma" class="w-32 md:w-40 h-20 md:h-24 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-3 text-sm font-bold text-gray-700">Duma</span>
-                 </a>
-                 <a href="https://wpc.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/world_public.png" alt="World Public Companies" class="w-32 md:w-40 h-20 md:h-24 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-3 text-sm font-bold text-gray-700">World Public Companies</span>
-                 </a>
-                 <a href="https://indodesign.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/indodesign.png" alt="IndoDesign" class="w-32 md:w-40 h-20 md:h-24 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-3 text-sm font-bold text-gray-700">IndoDesign</span>
-                 </a>
+                 <component 
+                    :is="sponsor.is_placeholder ? 'div' : 'a'" 
+                    v-for="(sponsor, index) in goldSponsors" 
+                    :key="'gold-'+index"
+                    :href="!sponsor.is_placeholder ? (sponsor.sponsor_promo_link || route('sponsor.packages')) : undefined" 
+                    :target="!sponsor.is_placeholder && sponsor.sponsor_promo_link ? '_blank' : undefined"
+                    class="group flex flex-col items-center"
+                    :class="{'cursor-default': sponsor.is_placeholder}"
+                 >
+                    <img :src="sponsor.logo" :alt="sponsor.name" class="w-32 md:w-40 h-20 md:h-24 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" :class="{'opacity-50': sponsor.is_placeholder}" />
+                    <span class="mt-3 text-sm font-bold text-gray-700" :class="{'text-gray-400': sponsor.is_placeholder}">{{ sponsor.name }}</span>
+                 </component>
               </div>
             </div>
 
@@ -165,18 +170,18 @@
             <div class="w-full">
               <h4 class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-6">Silver Sponsor</h4>
               <div class="flex flex-wrap justify-center gap-6 md:gap-12">
-                 <a href="https://materialx.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/materialx.png" alt="MaterialX" class="w-24 md:w-32 h-16 md:h-20 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-2 text-xs font-bold text-gray-600">MaterialX</span>
-                 </a>
-                 <a href="https://studio21.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/studio21.png" alt="Studio 21" class="w-24 md:w-32 h-16 md:h-20 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-2 text-xs font-bold text-gray-600">Studio 21</span>
-                 </a>
-                 <a href="https://lumina.com" target="_blank" class="group flex flex-col items-center">
-                    <img src="/images/sponsors/lumina.png" alt="Lumina" class="w-24 md:w-32 h-16 md:h-20 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" />
-                    <span class="mt-2 text-xs font-bold text-gray-600">Lumina</span>
-                 </a>
+                 <component 
+                    :is="sponsor.is_placeholder ? 'div' : 'a'" 
+                    v-for="(sponsor, index) in silverSponsors" 
+                    :key="'silv-'+index"
+                    :href="!sponsor.is_placeholder ? (sponsor.sponsor_promo_link || route('sponsor.packages')) : undefined" 
+                    :target="!sponsor.is_placeholder && sponsor.sponsor_promo_link ? '_blank' : undefined"
+                    class="group flex flex-col items-center"
+                    :class="{'cursor-default': sponsor.is_placeholder}"
+                 >
+                    <img :src="sponsor.logo" :alt="sponsor.name" class="w-24 md:w-32 h-16 md:h-20 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" :class="{'opacity-50': sponsor.is_placeholder}" />
+                    <span class="mt-2 text-xs font-bold text-gray-600" :class="{'text-gray-400': sponsor.is_placeholder}">{{ sponsor.name }}</span>
+                 </component>
               </div>
             </div>
 
@@ -188,8 +193,48 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Card from '@/Components/Card.vue';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { BuildingStorefrontIcon } from '@heroicons/vue/24/outline';
+
+const props = defineProps({
+    sponsors: {
+        type: Object,
+        default: () => ({ platinum: [], gold: [], silver: [] })
+    }
+});
+
+// Create a generic placeholder object
+const createPlaceholder = () => ({
+    name: 'Your Brand Here',
+    logo: 'https://placehold.co/400x200/F3F4F6/9CA3AF?font=montserrat&text=YOUR+LOGO',
+    sponsor_promo_link: null,
+    is_placeholder: true
+});
+
+// Format real sponsor data to standard format
+const formatSponsor = (sponsor) => ({
+    name: sponsor.company_name || sponsor.name,
+    logo: sponsor.sponsor_logo_url || createPlaceholder().logo,
+    sponsor_promo_link: sponsor.sponsor_promo_link,
+    is_placeholder: false
+});
+
+// Pad an array with placeholders until it reaches the minLength
+const padSponsors = (arr, minLength) => {
+    const formatted = (arr || []).map(formatSponsor);
+    const needed = Math.max(0, minLength - formatted.length);
+    for (let i = 0; i < needed; i++) {
+        formatted.push(createPlaceholder());
+    }
+    return formatted;
+};
+
+// Computed properties with minimum slots guarantee
+const platinumSponsors = computed(() => padSponsors(props.sponsors?.platinum, 2));
+const goldSponsors = computed(() => padSponsors(props.sponsors?.gold, 3));
+const silverSponsors = computed(() => padSponsors(props.sponsors?.silver, 3));
+
 </script>

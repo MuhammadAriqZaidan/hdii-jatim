@@ -1,4 +1,5 @@
 <template>
+  <Head title="Jenis Keanggotaan" />
   <AppLayout>
     <!-- Header -->
     <div class="relative bg-cover bg-center text-center border-b-[8px] border-[#2264EB]" style="background-image: url('/images/headers/keanggotaan.jpg');">
@@ -49,7 +50,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 import SectionHeader from '@/Components/SectionHeader.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 
 const membershipTypes = [
   {

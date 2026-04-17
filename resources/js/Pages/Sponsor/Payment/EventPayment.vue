@@ -1,4 +1,5 @@
 <template>
+    <Head title="Pembayaran Event Sponsor" />
   <AuthenticatedLayout :hide-navbar="true" :hide-footer="true">
     <div class="py-16 bg-gray-50 flex flex-col items-center justify-center min-h-[70vh]">
       <div class="max-w-xl w-full px-4 mb-8">
@@ -21,7 +22,7 @@
                </div>
                <div class="flex justify-between items-center mb-2">
                   <span class="text-sm text-gray-500">Kategori:</span>
-                  <span class="text-sm font-semibold text-gray-900 text-right capitalize">{{ event.type === 'activity' ? 'Kegiatan' : 'Kompetisi' }}</span>
+                  <span class="text-sm font-semibold text-gray-900 text-right capitalize">{{ event.type === 'kegiatan' ? 'Kegiatan' : 'Kompetisi' }}</span>
                </div>
                <div class="flex justify-between items-center">
                   <span class="text-sm text-gray-500">Total Tagihan:</span>
@@ -73,7 +74,7 @@
 </template>
 
 <script setup>
-import { useForm } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';

@@ -1,4 +1,5 @@
 <template>
+    <Head title="Konfirmasi Pembayaran" />
   <AppLayout :hide-navbar="true" :hide-footer="true">
     <div class="py-16 bg-gray-50 flex flex-col items-center justify-center min-h-[70vh]">
       <div class="max-w-xl w-full px-4 mb-8">
@@ -58,7 +59,7 @@
 </template>
 
 <script setup>
-import { useForm } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';

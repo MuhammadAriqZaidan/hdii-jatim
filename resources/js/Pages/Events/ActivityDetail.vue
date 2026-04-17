@@ -1,4 +1,5 @@
 <template>
+  <Head :title="event ? event.title : 'Detail Kegiatan'" />
   <AppLayout>
     <!-- Navbar Background Block -->
     <div class="bg-[#2264EB] h-24 md:h-32 w-full border-b-[8px] border-blue-700"></div>
@@ -30,7 +31,7 @@
         </div>
 
         <div class="rounded-xl overflow-hidden mb-12 shadow-lg border border-gray-100 bg-gray-50 aspect-video flex items-center justify-center">
-          <img v-if="event.image" :src="event.image" :alt="event.title" class="w-full h-full object-cover" />
+          <img v-if="event.image_url" :src="event.image_url" :alt="event.title" class="w-full h-full object-cover" />
           <div v-else class="text-gray-400 font-medium">Gambar Tidak Tersedia</div>
         </div>
         
@@ -50,7 +51,7 @@
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Link, Head } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
 defineProps({

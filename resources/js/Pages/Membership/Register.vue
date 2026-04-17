@@ -1,4 +1,5 @@
 <template>
+  <Head title="Pendaftaran Anggota" />
   <AppLayout>
     <!-- Header -->
     <div class="relative bg-cover bg-center text-center border-b-[8px] border-[#2264EB]" style="background-image: url('/images/headers/keanggotaan.jpg');">
@@ -103,7 +104,7 @@
 </template>
 
 <script setup>
-import { useForm } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';

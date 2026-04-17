@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Dashboard Admin" />
     <div class="py-12">
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         
@@ -11,24 +12,7 @@
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="mb-8 border-b border-gray-200">
-          <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-            <Link :href="route('admin.dashboard')" class="border-[#2264EB] text-[#2264EB] whitespace-nowrap border-b-2 py-4 px-1 text-sm font-bold">
-              Data Diri & Profil Admin
-            </Link>
-            <Link :href="route('admin.registrants')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Data Pendaftar
-            </Link>
-
-            <Link :href="route('admin.members')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Keanggotaan
-            </Link>
-
-            <Link :href="route('admin.users')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Data Akun
-            </Link>
-          </nav>
-        </div>
+        <AdminNavTabs />
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <!-- Profile Card -->
@@ -149,7 +133,7 @@
                 <div class="p-4 rounded-xl bg-gradient-to-br from-white to-gray-50 border border-gray-200">
                    <p class="text-sm text-gray-500 mb-1">Menu Utama:</p>
                    <Link :href="route('admin.registrants')" class="text-[#2264EB] font-bold text-lg hover:underline flex items-center">
-                      Kelola Member Baru
+                      Kelola Pendaftar & Keanggotaan
                       <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                    </Link>
                 </div>
@@ -170,8 +154,9 @@
 
 <script setup>
 import { ref } from 'vue';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import AdminNavTabs from '@/Components/Admin/AdminNavTabs.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
 

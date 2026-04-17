@@ -84,4 +84,81 @@ class SponsorController extends Controller
 
         return redirect()->route('sponsor.events')->with('success', 'Pendaftaran sponsor untuk '. $event->title .' berhasil diverifikasi!');
     }
+
+    public function packagePayment($tier)
+    {
+        $user = Auth::user();
+        
+        $validTiers = ['silver', 'gold', 'platinum'];
+        if (!in_array($tier, $validTiers)) {
+            return redirect()->route('sponsor.packages')->with('error', 'Paket tidak valid.');
+        }
+
+        $currentTier = $user->sponsor_package;
+        $hierarchy = ['silver' => 1, 'gold' => 2, 'platinum' => 3];
+        
+        if ($currentTier && $user->sponsor_active_until && $user->sponsor_active_until > now()) {
+            if ($hierarchy[$tier] <= $hierarchy[$currentTier]) {
+                if ($hierarchy[$tier] == $hierarchy[$currentTier]) {
+                    return redirect()->route('sponsor.packages')->with('error', 'Anda masih memiliki masa aktif paket ini. Paket tidak dapat diperpanjang saat ini.');
+                }
+                return redirect()->route('sponsor.packages')->with('error', 'Anda tidak dapat melakukan downgrade paket.');
+            }
+        }
+        
+        return Inertia::render('Sponsor/Payment/PackagePayment', [
+            'tier' => $tier,
+            'price' => $tier == 'silver' ? '5.000.000' : ($tier == 'gold' ? '15.000.000' : '35.000.000'),
+        ]);
+    }
+
+    public function processPackagePayment(Request $request, $tier)
+    {
+        $user = Auth::user();
+        
+        $validTiers = ['silver', 'gold', 'platinum'];
+        if (!in_array($tier, $validTiers)) {
+            return redirect()->route('sponsor.packages')->with('error', 'Paket tidak valid.');
+        }
+
+        $request->validate([
+            'sponsor_name' => 'required|string|max:255',
+            'sponsor_logo' => 'required|image|mimes:png|max:2048',
+            'sponsor_link' => 'required|url|max:255',
+        ]);
+
+        $logoPath = null;
+        if ($request->hasFile('sponsor_logo')) {
+            $logoPath = $request->file('sponsor_logo')->store('sponsor_logos', 'public');
+        }
+
+        $user->update([
+            'company_name' => $request->sponsor_name, // Update company name based on sponsor name
+            'sponsor_package' => $tier,
+            'sponsor_logo_path' => $logoPath,
+            'sponsor_promo_link' => $request->sponsor_link,
+            'sponsor_active_until' => now()->addYear(),
+        ]);
+
+        return redirect()->route('sponsor.dashboard')->with('success', 'Pembayaran sukses. Paket '.ucfirst($tier).' berhasil diaktifkan dengan masa aktif 1 tahun!');
+    }
+
+    public function claimEvent(Request $request, \App\Models\Event $event)
+    {
+        $user = Auth::user();
+
+        if (!$user->sponsor_package || !$user->sponsor_active_until || $user->sponsor_active_until < now()) {
+            return redirect()->route('sponsor.events')->with('error', 'Anda tidak memiliki paket sponsor aktif.');
+        }
+
+        if (!$user->sponsoredEvents->contains($event->id)) {
+            $user->sponsoredEvents()->attach($event->id, [
+                'status' => 'registered',
+                'registered_at' => now(),
+                'is_package_claim' => true, // Flag as package claim
+            ]);
+        }
+
+        return redirect()->route('sponsor.events')->with('success', 'Klaim sponsor untuk event '. $event->title .' berhasil (Bypass Payment)!');
+    }
 }

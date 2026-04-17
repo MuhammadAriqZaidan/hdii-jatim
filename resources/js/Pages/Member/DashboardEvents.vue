@@ -11,11 +11,11 @@
     </div>
     <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div v-for="event in events" :key="event.id" class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-        <img :src="event.image" :alt="event.title" class="w-full h-48 object-cover" />
+        <img :src="event.image_url" :alt="event.title" class="w-full h-48 object-cover" />
         <div class="p-5 flex flex-col flex-grow">
           <div class="flex items-center justify-between mb-2">
-            <span :class="[event.type === 'activity' ? 'bg-blue-100 text-[#2264EB]' : 'bg-purple-100 text-purple-700', 'px-2.5 py-0.5 rounded-full text-xs font-semibold']">
-              {{ event.type === 'activity' ? 'Kegiatan' : 'Kompetisi' }}
+            <span :class="[event.type === 'kegiatan' ? 'bg-blue-100 text-[#2264EB]' : 'bg-purple-100 text-purple-700', 'px-2.5 py-0.5 rounded-full text-xs font-semibold']">
+              {{ event.type === 'kegiatan' ? 'Kegiatan' : 'Kompetisi' }}
             </span>
             <span class="text-xs text-gray-500 font-medium whitespace-nowrap">{{ event.date ? new Date(event.date).toLocaleDateString('id-ID') : 'Tanggal belum tersedia' }}</span>
           </div>
@@ -30,10 +30,10 @@
              <div>
                 <!-- If already registered user shouldn't be able to register again, handled in backend but we can show checkmark -->
                 <Button v-if="userEvents.includes(event.id)" disabled class="bg-green-500 hover:bg-green-600 text-xs px-3 py-1.5 focus:ring-green-500">
-                  Terdaftar
+                   Terdaftar
                 </Button>
-                <Link v-else :href="route('dashboard.events.payment', event.id)" as="button" class="inline-flex items-center justify-center px-4 py-2 bg-[#2264EB] border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-[#2264EB] focus:ring-offset-2 transition ease-in-out duration-150">
-                  Daftar
+                <Link v-else :href="route('member.events.payment', event.id)" as="button" class="inline-flex items-center justify-center px-4 py-2 bg-[#2264EB] border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-[#2264EB] focus:ring-offset-2 transition ease-in-out duration-150">
+                   Daftar
                 </Link>
              </div>
           </div>

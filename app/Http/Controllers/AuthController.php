@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class AuthController extends Controller
@@ -24,7 +25,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            
+
             $user = Auth::user();
 
             if ($user->is_default_password) {
@@ -39,11 +40,21 @@ class AuthController extends Controller
                 return redirect()->intended('/sponsor/dashboard');
             }
 
+            if ($user->is_guest) {
+                if (!$user->is_active) {
+                    Auth::logout();
+                    return back()->withErrors([
+                        'email' => 'Akun tamu Anda sudah tidak aktif (melebihi 50 hari). Silakan daftar kembali.',
+                    ]);
+                }
+                return redirect()->intended('/guest/dashboard');
+            }
+
             if (!$user->is_paid) {
                 return redirect()->intended('/payment');
             }
 
-            return redirect()->intended('/dashboard');
+            return redirect()->intended('/member/dashboard');
         }
 
         return back()->withErrors([
@@ -55,7 +66,13 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users')->where(fn($query) => $query->where('is_active', true))
+            ],
             'institution' => 'required|string|max:255',
             'phone' => 'required|string|max:20',
             'city' => 'required|string|max:255',
@@ -89,6 +106,42 @@ class AuthController extends Controller
         ]);
 
         return redirect('/login')->with('success', 'Akun template telah dibuat. Silakan login dengan password default: ' . $defaultPassword);
+    }
+
+    public function showRegisterGuest()
+    {
+        return Inertia::render('Auth/RegisterGuest');
+    }
+
+    public function registerGuest(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users')->where(fn($query) => $query->where('is_active', true))
+            ],
+            'phone' => 'required|string|max:20',
+            'institution' => 'required|string|max:255',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'institution' => $validated['institution'],
+            'password' => Hash::make($validated['password']),
+            'is_guest' => true,
+            'is_active' => true,
+            'is_default_password' => false,
+            'is_paid' => true, // Guests don't need payment verification
+        ]);
+
+        return redirect('/login')->with('success', 'Pendaftaran berhasil! Silakan login dengan akun Anda.');
     }
 
     public function logout(Request $request)

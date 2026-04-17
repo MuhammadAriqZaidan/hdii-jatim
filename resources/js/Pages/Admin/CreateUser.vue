@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Tambah Akun Baru" />
     <div class="py-12">
       <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
         
@@ -63,7 +64,7 @@
 </template>
 
 <script setup>
-import { Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Card from '@/Components/Card.vue';
 import InputError from '@/Components/InputError.vue';

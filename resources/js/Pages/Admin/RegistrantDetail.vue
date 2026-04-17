@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Detail Pendaftar" />
     <div class="py-12 bg-gray-50 min-h-screen">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -8,10 +9,10 @@
            <nav class="flex text-sm text-gray-500" aria-label="Breadcrumb">
               <Link :href="route('admin.registrants')" class="px-4 py-2 bg-[#2264EB] text-white font-bold rounded-lg hover:bg-blue-800 transition flex items-center shadow-sm">
                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-                 Kembali ke Daftar Pendaftar
+                 Kembali ke Daftar Data
               </Link>
            </nav>
-           <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Detail Pendaftar: {{ registrant.name }}</h2>
+           <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Detail Profil: {{ registrant.name }}</h2>
            <p class="mt-2 text-sm text-gray-600">Review lengkap data profil dan dokumen pendukung anggota.</p>
         </div>
 
@@ -161,7 +162,7 @@
 </template>
 
 <script setup>
-import { Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';

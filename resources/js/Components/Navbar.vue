@@ -24,25 +24,12 @@
                  <span>Tentang HDII</span>
                  <ChevronDownIcon class="ml-1 h-4 w-4" />
                </button>
-               <div v-show="showTentang" class="absolute z-50 left-0 top-full mt-0 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+               <div v-show="showTentang" class="absolute z-50 left-0 top-full mt-0 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
                  <div class="py-1">
                    <Link :href="route('about.history')" class="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-[#2264EB]">Sejarah</Link>
                    <Link :href="route('about.structure')" class="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-[#2264EB]">Struktur Organisasi</Link>
-                 </div>
-               </div>
-             </div>
-
-             <!-- Keanggotaan Dropdown -->
-             <div class="relative flex" @mouseover="showMembership = true" @mouseleave="showMembership = false">
-                <button :class="['inline-flex items-center text-sm font-semibold transition duration-150 ease-in-out h-full py-2', isScrolled ? 'text-gray-900 hover:text-[#2264EB]' : 'text-white hover:text-gray-200 drop-shadow-md']">
-                 <span>Keanggotaan</span>
-                 <ChevronDownIcon class="ml-1 h-4 w-4" />
-               </button>
-               <div v-show="showMembership" class="absolute z-50 left-0 top-full mt-0 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
-                 <div class="py-1">
                    <Link :href="route('membership.types')" class="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-[#2264EB]">Jenis Keanggotaan</Link>
                    <Link :href="route('membership.directory')" class="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-[#2264EB]">Direktori Anggota</Link>
-                   <Link :href="route('membership.register')" class="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-[#2264EB]">Pendaftaran Anggota</Link>
                  </div>
                </div>
              </div>
@@ -74,11 +61,18 @@
              </Link>
           </div>
           <template v-else>
-             <Link :href="route('login')">
-                <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm', isScrolled ? 'bg-[#2264EB] text-white hover:bg-blue-800' : 'bg-white text-gray-900 hover:bg-gray-200']">
-                  Login
-                </button>
-             </Link>
+             <div class="flex items-center space-x-4">
+                 <Link :href="route('login')">
+                    <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm', isScrolled ? 'bg-[#2264EB] text-white hover:bg-blue-800' : 'bg-white text-[#2264EB] hover:bg-gray-100']">
+                      Login
+                    </button>
+                 </Link>
+                 <Link :href="route('membership.register')">
+                    <button :class="['px-6 py-2 rounded-md font-bold uppercase tracking-wide text-sm transition shadow-sm border border-transparent', isScrolled ? 'bg-white text-[#2264EB] border-[#2264EB] hover:bg-blue-50' : 'bg-[#2264EB] text-white border-white hover:bg-blue-700']">
+                      Register
+                    </button>
+                 </Link>
+             </div>
           </template>
           
         </div>
@@ -105,13 +99,8 @@
         <div class="pl-6 space-y-1 bg-gray-50/50 py-1">
           <Link :href="route('about.history')" class="block pr-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-800">Sejarah</Link>
           <Link :href="route('about.structure')" class="block pr-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-800">Struktur Organisasi</Link>
-        </div>
-
-        <div class="pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 mt-2">Keanggotaan</div>
-        <div class="pl-6 space-y-1 bg-gray-50/50 py-1">
           <Link :href="route('membership.types')" class="block pr-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-800">Jenis Keanggotaan</Link>
           <Link :href="route('membership.directory')" class="block pr-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-800">Direktori Anggota</Link>
-          <Link :href="route('membership.register')" class="block pr-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-800">Pendaftaran Anggota</Link>
         </div>
 
         <div class="pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 mt-2">Event</div>
@@ -143,11 +132,10 @@ const dashboardRoute = computed(() => {
     if (!user) return route('login');
     if (user.is_admin) return route('admin.dashboard');
     if (user.is_sponsor) return route('sponsor.dashboard');
-    return route('dashboard');
+    return route('member.dashboard');
 });
 
 const showTentang = ref(false);
-const showMembership = ref(false);
 const showEvent = ref(false);
 const openMenu = ref(false);
 const isScrolled = ref(false);

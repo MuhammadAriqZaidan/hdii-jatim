@@ -1,4 +1,5 @@
 <template>
+  <Head title="Kalender Kompetisi" />
   <AppLayout>
     <!-- Header -->
     <div class="relative bg-cover bg-center text-center border-b-[8px] border-[#2264EB]" style="background-image: url('/images/headers/event.jpg');">
@@ -16,7 +17,7 @@
           <Link v-for="(event, idx) in competitions" :key="idx" :href="`/events/competitions/${event.slug}`" class="block h-full cursor-pointer hover:-translate-y-1 transform transition duration-300">
             <Card class="flex flex-col h-full hover:shadow-xl transition border border-gray-100 group">
             <template #image>
-               <img v-if="event.image" :src="event.image" :alt="event.title" class="h-40 w-full object-cover border-b border-gray-100 rounded-t-lg" />
+               <img v-if="event.image_url" :src="event.image_url" :alt="event.title" class="h-40 w-full object-cover border-b border-gray-100 rounded-t-lg" />
                <div v-else class="bg-gray-200 h-40 w-full flex items-center justify-center border-b border-gray-100 text-gray-400 rounded-t-lg">
                  <TrophyIcon class="w-16 h-16 opacity-30" />
                </div>
@@ -52,7 +53,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 import SectionHeader from '@/Components/SectionHeader.vue';
 import Card from '@/Components/Card.vue';
 import { ClockIcon, MapPinIcon, TrophyIcon } from '@heroicons/vue/24/outline';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 
 defineProps({
   competitions: {

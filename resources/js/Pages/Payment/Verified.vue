@@ -1,4 +1,5 @@
 <template>
+    <Head title="Pembayaran Berhasil" />
   <AppLayout :hide-navbar="true" :hide-footer="true">
     <div class="py-16 bg-gray-50 flex items-center justify-center min-h-[70vh]">
       <div class="max-w-md w-full px-4 text-center">
@@ -12,7 +13,7 @@
           <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">TERVERIFIKASI</h2>
           <p class="text-md text-gray-600 mt-4 mb-8">Pembayaran dan keanggotaan Anda telah berhasil diverifikasi oleh sistem kami.</p>
           
-          <Link :href="route('dashboard')">
+          <Link :href="route('member.dashboard')">
             <Button class="w-full justify-center py-4 text-lg bg-green-600 hover:bg-green-700 border-none shadow-lg">
               Menuju Dashboard
             </Button>
@@ -24,7 +25,7 @@
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';

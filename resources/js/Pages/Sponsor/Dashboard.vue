@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Dashboard Sponsor" />
     <div class="py-12">
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         
@@ -11,19 +12,7 @@
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="mb-8 border-b border-gray-200">
-          <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-            <Link :href="route('sponsor.dashboard')" :class="[$page.url === '/sponsor/dashboard' ? 'border-[#2264EB] text-[#2264EB]' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300', 'whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium']">
-              Data Perusahaan & Profil
-            </Link>
-            <Link :href="route('sponsor.packages')" :class="[$page.url === '/sponsor/packages' ? 'border-[#2264EB] text-[#2264EB]' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300', 'whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium']">
-              Paket Sponsor
-            </Link>
-            <Link :href="route('sponsor.events')" :class="[$page.url === '/sponsor/events' || $page.url.startsWith('/sponsor/events/') ? 'border-[#2264EB] text-[#2264EB]' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300', 'whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium']">
-              Daftar Event
-            </Link>
-          </nav>
-        </div>
+        <SponsorNavTabs />
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <!-- Main Profile Card -->
@@ -112,14 +101,34 @@
           </Card>
 
           <!-- Status Card -->
-          <Card class="col-span-1 p-6 shadow-sm border-t-4 border-green-500 flex flex-col">
+          <Card class="col-span-1 p-6 shadow-sm flex flex-col" :class="[user.sponsor_package && user.sponsor_active_until && new Date(user.sponsor_active_until) > new Date() ? 'border-t-4 border-green-500' : 'border-t-4 border-gray-300']">
             <h3 class="text-lg font-bold text-gray-900 mb-4">Status & Kemitraan</h3>
             
-            <div class="bg-green-50 p-4 rounded-md border border-green-100 flex items-center mb-6">
-              <svg class="h-6 w-6 text-green-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-green-800 font-semibold text-sm">Sponsor HDII - Aktif</span>
+            <div v-if="user.sponsor_package && user.sponsor_active_until && new Date(user.sponsor_active_until) > new Date()" class="bg-green-50 p-4 rounded-md border border-green-100 flex flex-col mb-6">
+              <div class="flex items-center mb-3 text-green-800 font-semibold text-sm">
+                <svg class="h-6 w-6 text-green-500 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Sponsor HDII - Aktif
+              </div>
+              <div class="mt-2 flex justify-between items-center p-2 rounded border transition-colors duration-300" :class="tierClasses.container">
+                 <span class="text-xs opacity-70" :class="tierClasses.text">Tier Paket</span>
+                 <span class="text-sm font-extrabold uppercase" :class="tierClasses.text">{{ user.sponsor_package }}</span>
+              </div>
+              <div class="mt-3 text-xs text-green-700 font-medium opacity-80">
+                Berlaku hingga: {{ new Date(user.sponsor_active_until).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) }}
+              </div>
+              
+              <div v-if="user.sponsor_logo_url" class="mt-4 pt-4 border-t border-green-200">
+                <p class="text-xs text-gray-500 mb-2">Logo Promosi</p>
+                <img :src="user.sponsor_logo_url" class="h-12 object-contain" alt="Sponsor Logo"/>
+              </div>
+            </div>
+            
+            <div v-else class="bg-gray-50 p-4 rounded-md border border-gray-200 flex flex-col items-center justify-center text-center mb-6 py-8">
+               <svg class="h-10 w-10 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+               <span class="text-gray-500 font-medium text-sm">Belum ada paket aktif</span>
+               <p class="text-xs text-gray-400 mt-1">Pilih paket sponsorship untuk mendapatkan keuntungan eksklusif.</p>
             </div>
             
             <div class="mt-auto pt-6 border-t border-gray-100">
@@ -138,9 +147,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import { Link, useForm } from '@inertiajs/vue3';
+import { ref, computed } from 'vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import SponsorNavTabs from '@/Components/Sponsor/SponsorNavTabs.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
 
@@ -154,6 +164,30 @@ const profileForm = useForm({
     company_name: props.user.company_name || props.user.name,
     phone: props.user.phone,
     city: props.user.city,
+});
+
+const tierClasses = computed(() => {
+    const tier = props.user.sponsor_package;
+    if (tier === 'gold') {
+        return {
+            container: 'bg-yellow-50 border-yellow-200',
+            text: 'text-yellow-800'
+        };
+    } else if (tier === 'silver') {
+        return {
+            container: 'bg-slate-50 border-slate-200',
+            text: 'text-slate-800'
+        };
+    } else if (tier === 'platinum') {
+        return {
+            container: 'bg-blue-50 border-blue-200',
+            text: 'text-blue-800'
+        };
+    }
+    return {
+        container: 'bg-white border-gray-200',
+        text: 'text-gray-700'
+    };
 });
 
 const toggleEdit = () => {

@@ -1,4 +1,5 @@
 <template>
+    <Head title="Reset Password" />
   <AppLayout :hide-navbar="true" :hide-footer="true">
     <div class="py-16 bg-gray-50 flex items-center justify-center min-h-[70vh]">
       <div class="max-w-md w-full px-4">
@@ -55,7 +56,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { useForm } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';

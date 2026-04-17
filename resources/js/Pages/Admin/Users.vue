@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Manajemen Akun" />
     <div class="py-12">
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         
@@ -19,24 +20,7 @@
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="mb-8 border-b border-gray-200">
-          <nav class="-mb-px flex space-x-8" aria-label="Tabs">
-            <Link :href="route('admin.dashboard')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Data Diri & Profil Admin
-            </Link>
-            <Link :href="route('admin.registrants')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Data Pendaftar
-            </Link>
-
-            <Link :href="route('admin.members')" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium">
-              Keanggotaan
-            </Link>
-
-            <Link :href="route('admin.users')" class="border-[#2264EB] text-[#2264EB] whitespace-nowrap border-b-2 py-4 px-1 text-sm font-bold">
-              Data Akun
-            </Link>
-          </nav>
-        </div>
+        <AdminNavTabs />
 
         <Card class="overflow-hidden shadow-md border-0 ring-1 ring-gray-200">
           <div class="overflow-x-auto">
@@ -100,8 +84,9 @@
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import AdminNavTabs from '@/Components/Admin/AdminNavTabs.vue';
 import Card from '@/Components/Card.vue';
 
 const props = defineProps({

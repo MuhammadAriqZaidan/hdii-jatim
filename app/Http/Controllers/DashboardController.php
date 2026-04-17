@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use App\Models\User;
+use App\Models\Event;
 
 class DashboardController extends Controller
 {
@@ -81,7 +83,7 @@ class DashboardController extends Controller
     public function events()
     {
         $user = Auth::user()->load('events');
-        $availableEvents = \App\Models\Event::all();
+        $availableEvents = Event::all();
 
         return Inertia::render('Member/Events', [
             'user' => $user,
@@ -102,7 +104,7 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function eventPayment(\App\Models\Event $event)
+    public function eventPayment(Event $event)
     {
         $user = Auth::user();
         if (!$user->is_paid) {
@@ -125,7 +127,7 @@ class DashboardController extends Controller
         ]);
     }
 
-    public function verifyEventPayment(Request $request, \App\Models\Event $event)
+    public function verifyEventPayment(Request $request, Event $event)
     {
         $user = Auth::user();
 

@@ -312,4 +312,146 @@ class AdminController extends Controller
 
         return redirect()->back()->with('success', "Data kepanitiaan berhasil diperbarui.");
     }
+
+    public function myAchievements()
+    {
+        $user = auth()->user()->load('events');
+        return Inertia::render('Admin/MyAchievements', [
+            'user' => $user,
+        ]);
+    }
+
+    public function myCommitteeAchievements()
+    {
+        $user = auth()->user();
+
+        $user->load(['events' => function ($query) {
+            $query->where('event_user.points_earned', '>=', 5)
+                  ->orderBy('event_user.participated_at', 'desc');
+        }]);
+
+        $totalPoints = $user->events->sum('pivot.points_earned');
+
+        return Inertia::render('Admin/MyCommitteeAchievements', [
+            'user' => $user,
+            'totalPoints' => (int) $totalPoints,
+            'history' => $user->events->map(function ($event) {
+                return [
+                    'id' => $event->id,
+                    'title' => $event->title,
+                    'role' => $event->pivot->committee_role,
+                    'points' => $event->pivot->points_earned,
+                    'date' => $event->date,
+                ];
+            }),
+        ]);
+    }
+
+    public function availableEvents()
+    {
+        $user = auth()->user()->load('events');
+        $availableEvents = Event::all();
+
+        return Inertia::render('Admin/AvailableEvents', [
+            'user' => $user,
+            'availableEvents' => $availableEvents,
+        ]);
+    }
+
+    public function eventPayment(Event $event)
+    {
+        $user = auth()->user();
+
+        if ($user->events->contains($event->id)) {
+            return redirect()->route('admin.my-achievements')->with('success', 'Anda sudah terdaftar di event ini.');
+        }
+
+        $roleQuotas = [
+            'Ketua' => $event->users()->wherePivot('committee_role', User::ROLE_KETUA)->count(),
+            'Inti' => $event->users()->wherePivot('committee_role', User::ROLE_INTI)->count(),
+        ];
+
+        return Inertia::render('Admin/EventPayment', [
+            'event' => $event,
+            'roleQuotas' => $roleQuotas,
+        ]);
+    }
+
+    public function verifyEventPayment(Request $request, Event $event)
+    {
+        $user = auth()->user();
+
+        if (!$user->events->contains($event->id)) {
+            $request->validate([
+                'committee_role' => 'required|string',
+            ]);
+            $committee_role = $request->committee_role;
+
+            return \Illuminate\Support\Facades\DB::transaction(function () use ($user, $event, $committee_role) {
+                if ($event->max_participants && $event->users()->count() >= $event->max_participants) {
+                    return redirect()->back()->with('error', 'Maaf, kuota pendaftaran untuk event ' . $event->title . ' sudah penuh.');
+                }
+
+                if ($committee_role === User::ROLE_KETUA) {
+                    if ($event->users()->wherePivot('committee_role', User::ROLE_KETUA)->count() >= 1) {
+                        return redirect()->back()->with('error', 'Kuota Ketua Panitia sudah penuh.');
+                    }
+                } elseif ($committee_role === User::ROLE_INTI) {
+                    if ($event->users()->wherePivot('committee_role', User::ROLE_INTI)->count() >= 5) {
+                        return redirect()->back()->with('error', 'Kuota Panitia Inti sudah penuh.');
+                    }
+                }
+
+                $points_earned = User::getPointsForRole($committee_role);
+
+                $user->events()->attach($event->id, [
+                    'status' => 'registered',
+                    'participated_at' => now(),
+                    'committee_role' => $committee_role,
+                    'points_earned' => $points_earned,
+                ]);
+
+                return redirect()->route('admin.my-achievements')->with('success', 'Pendaftaran ' . $event->title . ' berhasil diverifikasi!');
+            });
+        }
+
+        return redirect()->route('admin.my-achievements')->with('success', 'Pendaftaran ' . $event->title . ' berhasil diverifikasi!');
+    }
+
+    public function mySka()
+    {
+        $user = auth()->user()->load('events');
+        $eventsCount = $user->events->count();
+        $is_eligible = $eventsCount >= 5;
+
+        return Inertia::render('Admin/MySKA', [
+            'user' => $user,
+            'is_eligible' => $is_eligible,
+            'eventsCount' => $eventsCount,
+        ]);
+    }
+
+    public function applySka(Request $request)
+    {
+        $user = auth()->user();
+        $eventsCount = $user->events()->count();
+
+        if ($eventsCount < 5) {
+            return redirect()->back()->with('error', 'Belum memenuhi syarat minimal 5 partisipasi event.');
+        }
+
+        $request->validate([
+            'ska_document' => 'required|file|mimes:pdf|max:2048',
+        ]);
+
+        $path = $request->file('ska_document')->store('ska_documents', 'public');
+
+        $user->forceFill([
+            'ska_status' => 'applied',
+            'ska_application_date' => now(),
+            'ska_document' => $path,
+        ])->save();
+
+        return redirect()->back()->with('success', 'Pendaftaran SKA berhasil dikirim dan sedang diproses!');
+    }
 }

@@ -22,6 +22,7 @@ const areaName = computed(() => {
     if (user.value?.is_admin) return "Admin Area";
     if (user.value?.is_sponsor) return "Sponsor Area";
     if (user.value?.is_guest) return "Guest Area";
+    if (user.value?.is_pengurus) return "Pengurus Area";
     return "Member Area";
 });
 

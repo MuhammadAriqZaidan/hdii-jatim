@@ -4,23 +4,23 @@
     <div class="py-12">
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         
-        <div class="mb-8 flex justify-between items-center w-full">
+        <div class="mb-8 w-full">
           <div>
             <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Data Akun</h2>
             <p class="mt-2 text-sm text-gray-600">Daftar semua pengguna terdaftar di sistem (Member, Sponsor, Admin).</p>
           </div>
-          <Link :href="route('admin.users.create')" class="px-4 py-2 bg-[#2264EB] text-white font-bold rounded-lg hover:bg-blue-800 transition flex items-center shadow-sm">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            Tambah Sponsor Baru
-          </Link>
-        </div>
-
-        <div v-if="$page.props.flash && $page.props.flash.success" class="mb-8 p-4 bg-green-50 rounded-md border border-green-200">
-           <p class="text-sm font-medium text-green-800">{{ $page.props.flash.success }}</p>
         </div>
 
         <!-- Navigation Tabs -->
         <AdminNavTabs />
+
+        <!-- Add Button (Moved Below Tabs) -->
+        <div class="flex justify-end mb-6">
+          <Link :href="route('admin.users.create')" class="px-6 py-3 bg-[#2264EB] text-white text-sm font-bold rounded-xl hover:bg-blue-800 transition flex items-center shadow-sm transform hover:scale-105 duration-300">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Tambah Sponsor Baru
+          </Link>
+        </div>
 
         <Card class="overflow-hidden shadow-md border-0 ring-1 ring-gray-200">
           <div class="overflow-x-auto">

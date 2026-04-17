@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Event;
 
 class SponsorController extends Controller
 {
@@ -39,7 +40,7 @@ class SponsorController extends Controller
 
     public function events()
     {
-        $events = \App\Models\Event::all()->map(function ($event) {
+        $events = Event::all()->map(function ($event) {
             // Apply sponsor pricing logic (10x of normal price)
             $event->sponsor_price = $event->price * 10;
             return $event;
@@ -54,7 +55,7 @@ class SponsorController extends Controller
         ]);
     }
 
-    public function eventPayment(\App\Models\Event $event)
+    public function eventPayment(Event $event)
     {
         $user = Auth::user();
 
@@ -71,7 +72,7 @@ class SponsorController extends Controller
         ]);
     }
 
-    public function verifyEventPayment(Request $request, \App\Models\Event $event)
+    public function verifyEventPayment(Request $request, Event $event)
     {
         $user = Auth::user();
 
@@ -143,7 +144,7 @@ class SponsorController extends Controller
         return redirect()->route('sponsor.dashboard')->with('success', 'Pembayaran sukses. Paket '.ucfirst($tier).' berhasil diaktifkan dengan masa aktif 1 tahun!');
     }
 
-    public function claimEvent(Request $request, \App\Models\Event $event)
+    public function claimEvent(Request $request, Event $event)
     {
         $user = Auth::user();
 

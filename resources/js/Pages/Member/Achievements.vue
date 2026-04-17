@@ -58,7 +58,7 @@
                                     class="py-4 flex gap-4"
                                 >
                                     <img
-                                        :src="item.image"
+                                        :src="item.image_url"
                                         class="w-16 h-16 object-cover rounded-md bg-gray-100"
                                     />
                                     <div>
@@ -120,7 +120,7 @@
                                     class="py-4 flex gap-4"
                                 >
                                     <img
-                                        :src="item.image"
+                                        :src="item.image_url"
                                         class="w-16 h-16 object-cover rounded-md bg-gray-100"
                                     />
                                     <div>

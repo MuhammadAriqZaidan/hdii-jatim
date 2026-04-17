@@ -39,7 +39,16 @@ Route::prefix('membership')->name('membership.')->group(function () {
     })->name('register');
 
     Route::get('/directory', function () {
-        return Inertia::render('Membership/Directory');
+        $members = \App\Models\User::whereNotNull('member_number')
+            ->where('is_sponsor', false)
+            ->where('is_guest', false)
+            ->where('is_active', true)
+            ->orderBy('name', 'asc')
+            ->get(['name', 'membership_type as type', 'company_name as company']);
+
+        return Inertia::render('Membership/Directory', [
+            'members' => $members
+        ]);
     })->name('directory');
 });
 
@@ -107,6 +116,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('guest')->name('guest.')->middleware('guest')->group(function () {
         Route::get('/dashboard', [\App\Http\Controllers\GuestController::class, 'index'])->name('dashboard');
+        Route::get('/achievements', [\App\Http\Controllers\GuestController::class, 'achievements'])->name('achievements');
         Route::get('/events', [\App\Http\Controllers\GuestController::class, 'events'])->name('events');
         Route::get('/events/{event}/payment', [\App\Http\Controllers\GuestController::class, 'eventPayment'])->name('events.payment');
         Route::post('/events/{event}/payment/verify', [\App\Http\Controllers\GuestController::class, 'verifyEventPayment'])->name('events.payment.verify');
@@ -151,4 +161,13 @@ Route::middleware(['auth', \App\Http\Middleware\CheckAdmin::class])->prefix('adm
     Route::post('/users/{user}/promote-pengurus', [\App\Http\Controllers\AdminController::class, 'promoteToPengurus'])->name('users.promote-pengurus');
     Route::post('/users/{user}/revoke-pengurus', [\App\Http\Controllers\AdminController::class, 'revokePengurus'])->name('users.revoke-pengurus');
     Route::post('/users/{user}/events/{event}/update-participation', [\App\Http\Controllers\AdminController::class, 'updateEventParticipation'])->name('users.update-participation');
+
+    // Admin Personal Dashboard
+    Route::get('/my-achievements', [\App\Http\Controllers\AdminController::class, 'myAchievements'])->name('my-achievements');
+    Route::get('/my-committee-achievements', [\App\Http\Controllers\AdminController::class, 'myCommitteeAchievements'])->name('my-committee-achievements');
+    Route::get('/available-events', [\App\Http\Controllers\AdminController::class, 'availableEvents'])->name('available-events');
+    Route::get('/available-events/{event}/payment', [\App\Http\Controllers\AdminController::class, 'eventPayment'])->name('available-events.payment');
+    Route::post('/available-events/{event}/payment/verify', [\App\Http\Controllers\AdminController::class, 'verifyEventPayment'])->name('available-events.payment.verify');
+    Route::get('/my-ska', [\App\Http\Controllers\AdminController::class, 'mySka'])->name('my-ska');
+    Route::post('/my-ska/apply', [\App\Http\Controllers\AdminController::class, 'applySka'])->name('ska.apply');
 });

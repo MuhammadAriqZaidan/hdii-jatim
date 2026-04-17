@@ -132,6 +132,7 @@ const dashboardRoute = computed(() => {
     if (!user) return route('login');
     if (user.is_admin) return route('admin.dashboard');
     if (user.is_sponsor) return route('sponsor.dashboard');
+    if (user.is_guest) return route('guest.dashboard');
     return route('member.dashboard');
 });
 

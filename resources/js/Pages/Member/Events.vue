@@ -23,6 +23,7 @@
                     <DashboardEvents
                         :events="availableEvents"
                         :user-events="user.events?.map((e) => e.id) || []"
+                        :paymentRoute="'member.events.payment'"
                     />
                 </div>
             </div>

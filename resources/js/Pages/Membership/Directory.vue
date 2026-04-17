@@ -35,22 +35,9 @@
 <script setup> 
 import { Head } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
-import SectionHeader from '@/Components/SectionHeader.vue';
-import Card from '@/Components/Card.vue';
 import { UserIcon } from '@heroicons/vue/24/solid';
 
-const members = [
-  { name: "Anggri Indraprasti Ssn., Mdes. (ITS)", type: "Profesional", company: "Studio Desain X" },
-  { name: "Ir. Susy budhi astuti (ITS)", type: "Profesional", company: "ArchiJatim Partners" },
-  { name: "Hendy mulyono", type: "Associate", company: "Freelance" },
-  { name: "Tri Novyanto P. Utomo", type: "Profesional", company: "Utomo Interiors" },
-  { name: "Ir. R. Adi Wardoyo, M.MT. (ITS)", type: "Kehormatan", company: "IndoDesign Corp" },
-  { name: "Purnama Esa Dora Tedjokoesoemo", type: "Associate", company: "Freelance" },
-  { name: "Rahmat Charis Wijayanto, S.T.", type: "Associate", company: "Creative Space Studio" },
-  { name: "Anggra Ayu Ruictra, S.T. (ITS)", type: "Profesional", company: "Ruictra Architecture" },
-  { name: "Rani Prihatmanti", type: "Associate", company: "Freelance" },
-  { name: "Andrean Hadhianto Kwee, S.T.", type: "Profesional", company: "Kwee Design Studio" },
-  { name: "Hanny Tandjaja", type: "Afiliasi", company: "Material Solutions" },
-  { name: "Mariana Wibowo, S.Sn, M.MT.", type: "Profesional", company: "Wibowo Interiors" }
-];
+defineProps({
+  members: Array
+});
 </script>

@@ -12,6 +12,12 @@ import { Link } from '@inertiajs/vue3';
                 Data Diri & Profil
             </Link>
             <Link 
+                :href="route('guest.achievements')"
+                :class="[$page.component === 'Guest/Achievements' ? 'border-[#2264EB] text-[#2264EB]' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700', 'whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium transition-colors duration-200']"
+            >
+                Pencapaian Event
+            </Link>
+            <Link 
                 :href="route('guest.events')"
                 :class="[$page.component === 'Guest/Events' ? 'border-[#2264EB] text-[#2264EB]' : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700', 'whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium transition-colors duration-200']"
             >

@@ -32,9 +32,9 @@
                 <Button v-if="userEvents.includes(event.id)" disabled class="bg-green-500 hover:bg-green-600 text-xs px-3 py-1.5 focus:ring-green-500">
                    Terdaftar
                 </Button>
-                <Link v-else :href="route('member.events.payment', event.id)" as="button" class="inline-flex items-center justify-center px-4 py-2 bg-[#2264EB] border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-[#2264EB] focus:ring-offset-2 transition ease-in-out duration-150">
-                   Daftar
-                </Link>
+                  <Link v-else :href="route(props.paymentRoute, event.id)" as="button" class="inline-flex items-center justify-center px-4 py-2 bg-[#2264EB] border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-[#2264EB] focus:ring-offset-2 transition ease-in-out duration-150">
+                     Daftar
+                  </Link>
              </div>
           </div>
         </div>
@@ -55,6 +55,10 @@ const props = defineProps({
     userEvents: {
         type: Array,
         default: () => []
+    },
+    paymentRoute: {
+        type: String,
+        default: 'member.events.payment'
     }
 });
 

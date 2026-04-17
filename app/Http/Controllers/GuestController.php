@@ -18,6 +18,17 @@ class GuestController extends Controller
     }
 
     /**
+     * Display the Guest Participation History.
+     */
+    public function achievements()
+    {
+        $user = Auth::user()->load('events');
+        return Inertia::render('Guest/Achievements', [
+            'user' => $user
+        ]);
+    }
+
+    /**
      * Display the list of available events for Guests.
      */
     public function events()

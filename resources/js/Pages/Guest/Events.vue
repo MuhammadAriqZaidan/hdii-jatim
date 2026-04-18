@@ -4,7 +4,6 @@ import { computed } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
-import GuestNavTabs from '@/Components/Guest/GuestNavTabs.vue';
 
 const props = defineProps({
     events: Array,
@@ -37,11 +36,7 @@ const formatDate = (dateString) => {
                     </h2>
                     <p class="mt-2 text-sm text-gray-600">Telusuri dan daftar event terbaru dari HDII Jawa Timur.</p>
                 </div>
-
-                <!-- Navigation Tabs -->
-                <GuestNavTabs />
-
-                <!-- Events Content -->
+<!-- Events Content -->
                 <div v-if="events.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <div v-for="event in events" :key="event.id" class="flex flex-col bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 group">
                         <div class="h-48 bg-gray-100 relative overflow-hidden">

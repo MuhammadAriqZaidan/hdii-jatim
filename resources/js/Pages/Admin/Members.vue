@@ -8,11 +8,7 @@
           <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Data Keanggotaan Resmi</h2>
           <p class="mt-2 text-sm text-gray-600">Daftar pendaftar yang telah diverifikasi dan memiliki nomor anggota resmi HDII Jatim.</p>
         </div>
-
-        <!-- Navigation Tabs -->
-        <AdminNavTabs />
-
-        <Card class="overflow-hidden shadow-md border-0 ring-1 ring-gray-200">
+<Card class="overflow-hidden shadow-md border-0 ring-1 ring-gray-200">
           <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200">
               <thead class="bg-gray-50">
@@ -72,7 +68,6 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import AdminNavTabs from '@/Components/Admin/AdminNavTabs.vue';
 import Card from '@/Components/Card.vue';
 
 const props = defineProps({

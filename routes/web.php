@@ -3,21 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    $activeSponsors = \App\Models\User::where('is_sponsor', true)
-        ->whereNotNull('sponsor_package')
-        ->where('sponsor_active_until', '>', now())
-        ->get(['name', 'company_name', 'sponsor_package', 'sponsor_logo_path', 'sponsor_promo_link'])
-        ->groupBy('sponsor_package');
-
-    return Inertia::render('Home', [
-        'sponsors' => [
-            'platinum' => $activeSponsors->get('platinum', []),
-            'gold' => $activeSponsors->get('gold', []),
-            'silver' => $activeSponsors->get('silver', []),
-        ]
-    ]);
-})->name('home');
+Route::get('/', [\App\Http\Controllers\PublicController::class, 'home'])->name('home');
 
 Route::prefix('tentang')->name('about.')->group(function () {
     Route::get('/sejarah', function () {
@@ -38,40 +24,14 @@ Route::prefix('membership')->name('membership.')->group(function () {
         return Inertia::render('Membership/Register');
     })->name('register');
 
-    Route::get('/directory', function () {
-        $members = \App\Models\User::whereNotNull('member_number')
-            ->where('is_sponsor', false)
-            ->where('is_guest', false)
-            ->where('is_active', true)
-            ->orderBy('name', 'asc')
-            ->get(['name', 'membership_type as type', 'company_name as company']);
-
-        return Inertia::render('Membership/Directory', [
-            'members' => $members
-        ]);
-    })->name('directory');
+    Route::get('/directory', [\App\Http\Controllers\PublicController::class, 'directory'])->name('directory');
 });
 
 Route::prefix('events')->name('events.')->group(function () {
-    Route::get('/activities', function () {
-        $activities = \App\Models\Event::where('type', 'kegiatan')->get();
-        return Inertia::render('Events/Activities', ['activities' => $activities]);
-    })->name('activities');
-
-    Route::get('/activities/{slug}', function ($slug) {
-        $event = \App\Models\Event::where('type', 'kegiatan')->where('slug', $slug)->firstOrFail();
-        return Inertia::render('Events/ActivityDetail', ['event' => $event]);
-    })->name('activities.detail');
-
-    Route::get('/competitions', function () {
-        $competitions = \App\Models\Event::where('type', 'kompetisi')->get();
-        return Inertia::render('Events/Competitions', ['competitions' => $competitions]);
-    })->name('competitions');
-
-    Route::get('/competitions/{slug}', function ($slug) {
-        $event = \App\Models\Event::where('type', 'kompetisi')->where('slug', $slug)->firstOrFail();
-        return Inertia::render('Events/CompetitionDetail', ['event' => $event]);
-    })->name('competitions.detail');
+    Route::get('/activities', [\App\Http\Controllers\PublicController::class, 'activities'])->name('activities');
+    Route::get('/activities/{slug}', [\App\Http\Controllers\PublicController::class, 'activityDetail'])->name('activities.detail');
+    Route::get('/competitions', [\App\Http\Controllers\PublicController::class, 'competitions'])->name('competitions');
+    Route::get('/competitions/{slug}', [\App\Http\Controllers\PublicController::class, 'competitionDetail'])->name('competitions.detail');
 });
 
 Route::get('/login', [\App\Http\Controllers\AuthController::class, 'showLogin'])->name('login');

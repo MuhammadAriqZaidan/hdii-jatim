@@ -12,11 +12,7 @@
                         Pantau kontribusi dan total poin kepanitiaan Anda di berbagai event HDII Jawa Timur.
                     </p>
                 </div>
-
-                <!-- Navigation Tabs -->
-                <MemberTabs />
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Total Poin Card -->
                     <Card class="md:col-span-1 p-12 bg-gradient-to-br from-[#2264EB] via-[#1e5adb] to-[#1e40af] text-white shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden ring-1 ring-white/20">
                         <h4 class="text-[11px] font-black opacity-80 uppercase tracking-[0.3em] mb-6">Total Poin Kepanitiaan</h4>
@@ -75,7 +71,6 @@
 import { computed } from "vue";
 import { Head, Link } from "@inertiajs/vue3";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import MemberTabs from "@/Components/MemberTabs.vue";
 import Card from "@/Components/Card.vue";
 
 const props = defineProps({

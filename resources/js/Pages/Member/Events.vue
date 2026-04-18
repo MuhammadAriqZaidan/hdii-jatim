@@ -14,11 +14,7 @@
                         Telusuri dan daftar event terbaru dari HDII Jawa Timur.
                     </p>
                 </div>
-
-                <!-- Navigation Tabs -->
-                <MemberTabs />
-
-                <!-- Events List -->
+<!-- Events List -->
                 <div>
                     <DashboardEvents
                         :events="availableEvents"
@@ -34,7 +30,6 @@
 <script setup>
 import { Head, Link } from "@inertiajs/vue3";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import MemberTabs from "@/Components/MemberTabs.vue";
 import DashboardEvents from "./DashboardEvents.vue";
 
 const props = defineProps({

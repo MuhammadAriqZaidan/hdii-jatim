@@ -10,11 +10,7 @@
             <p class="mt-2 text-sm text-gray-600">Terbitkan dan kelola event HDII Jatim secara langsung.</p>
           </div>
         </div>
-
-        <!-- Navigation Tabs -->
-        <AdminNavTabs />
-
-        <!-- Add Button (Moved Below Tabs) -->
+<!-- Add Button (Moved Below Tabs) -->
         <div class="flex justify-end mb-6">
           <Link 
             :href="route('admin.events.create')" 
@@ -23,11 +19,6 @@
             <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
             Tambahkan Event
           </Link>
-        </div>
-
-        <div v-if="$page.props.flash && $page.props.flash.success" class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 flex items-center text-green-700">
-           <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-           <span class="text-sm font-bold">{{ $page.props.flash.success }}</span>
         </div>
 
         <Card class="overflow-hidden shadow-xl border-0 ring-1 ring-gray-200 rounded-2xl">
@@ -116,7 +107,6 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import AdminNavTabs from '@/Components/Admin/AdminNavTabs.vue';
 import Card from '@/Components/Card.vue';
 
 const props = defineProps({

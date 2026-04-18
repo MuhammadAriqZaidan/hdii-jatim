@@ -199,7 +199,7 @@ class AdminController extends Controller
 
     public function users()
     {
-        $users = User::all();
+        $users = User::orderBy('created_at', 'desc')->get();
 
         return Inertia::render('Admin/Users', [
             'users' => $users

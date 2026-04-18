@@ -10,11 +10,7 @@
             <p class="mt-2 text-sm text-gray-600">Daftar semua pengguna terdaftar di sistem (Member, Sponsor, Admin).</p>
           </div>
         </div>
-
-        <!-- Navigation Tabs -->
-        <AdminNavTabs />
-
-        <!-- Add Button (Moved Below Tabs) -->
+<!-- Add Button (Moved Below Tabs) -->
         <div class="flex justify-end mb-6">
           <Link :href="route('admin.users.create')" class="px-6 py-3 bg-[#2264EB] text-white text-sm font-bold rounded-xl hover:bg-blue-800 transition flex items-center shadow-sm transform hover:scale-105 duration-300">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
@@ -86,7 +82,6 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import AdminNavTabs from '@/Components/Admin/AdminNavTabs.vue';
 import Card from '@/Components/Card.vue';
 
 const props = defineProps({

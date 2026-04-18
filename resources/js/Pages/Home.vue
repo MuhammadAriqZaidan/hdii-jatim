@@ -49,21 +49,9 @@
             </Link>
           </div>
           <div class="grid grid-cols-2 gap-4 md:gap-6">
-            <Card class="text-center p-6 lg:p-8 border border-blue-100 shadow-lg hover:shadow-xl transition bg-white rounded-xl transform hover:-translate-y-2">
-              <div class="text-4xl lg:text-5xl font-extrabold text-[#2264EB] mb-3">200+</div>
-              <div class="text-xs md:text-sm font-bold tracking-wider text-gray-500 uppercase">Anggota Aktif</div>
-            </Card>
-            <Card class="text-center p-6 lg:p-8 border border-blue-100 shadow-lg hover:shadow-xl transition bg-white rounded-xl transform hover:-translate-y-2">
-              <div class="text-4xl lg:text-5xl font-extrabold text-[#2264EB] mb-3">50+</div>
-              <div class="text-xs md:text-sm font-bold tracking-wider text-gray-500 uppercase">Event Per Tahun</div>
-            </Card>
-            <Card class="text-center p-6 lg:p-8 border border-blue-100 shadow-lg hover:shadow-xl transition bg-white rounded-xl transform hover:-translate-y-2">
-              <div class="text-4xl lg:text-5xl font-extrabold text-[#2264EB] mb-3">15+</div>
-              <div class="text-xs md:text-sm font-bold tracking-wider text-gray-500 uppercase">Tahun Berdiri</div>
-            </Card>
-            <Card class="text-center p-6 lg:p-8 border border-blue-100 shadow-lg hover:shadow-xl transition bg-white rounded-xl transform hover:-translate-y-2">
-              <div class="text-4xl lg:text-5xl font-extrabold text-[#2264EB] mb-3">100+</div>
-              <div class="text-xs md:text-sm font-bold tracking-wider text-gray-500 uppercase">Proyek Kolaborasi</div>
+            <Card v-for="(stat, idx) in orgStats" :key="idx" class="text-center p-6 lg:p-8 border border-blue-100 shadow-lg hover:shadow-xl transition bg-white rounded-xl transform hover:-translate-y-2">
+              <div class="text-4xl lg:text-5xl font-extrabold text-[#2264EB] mb-3">{{ stat.value }}</div>
+              <div class="text-xs md:text-sm font-bold tracking-wider text-gray-500 uppercase">{{ stat.label }}</div>
             </Card>
           </div>
         </div>
@@ -77,26 +65,10 @@
         <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl lg:text-5xl mb-16">Kegiatan & Inisiatif</h2>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-6xl mx-auto">
-          <Card class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
-            <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">01</span>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">Seminar & Workshop</h3>
-            <p class="text-gray-600 flex-grow leading-relaxed">
-              Program edukasi profesional untuk mengembangkan kompetensi desainer interior melalui seminar, workshop, dan pelatihan berkala.
-            </p>
-          </Card>
-          <Card class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
-            <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">02</span>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">Kompetisi Desain</h3>
-            <p class="text-gray-600 flex-grow leading-relaxed">
-              Ajang kompetisi desain interior tingkat regional dan nasional untuk menunjukkan kreativitas dan inovasi anggota.
-            </p>
-          </Card>
-          <Card class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
-            <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">03</span>
-            <h3 class="text-2xl font-bold text-gray-900 mb-4">Networking & Kolaborasi</h3>
-            <p class="text-gray-600 flex-grow leading-relaxed">
-              Mempertemukan desainer, arsitek, kontraktor, dan supplier dalam event networking dan pameran industri.
-            </p>
+          <Card v-for="(program, idx) in programs" :key="idx" class="w-full p-2 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full border border-gray-200 border-t-4 border-t-[#2264EB]">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-200 mb-6 block -ml-2">{{ program.id }}</span>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">{{ program.title }}</h3>
+            <p class="text-gray-600 flex-grow leading-relaxed">{{ program.desc }}</p>
           </Card>
         </div>
       </div>
@@ -127,64 +99,23 @@
          <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-16">Mitra Kami</h2>
          
          <div class="flex flex-col items-center gap-16">
-            
-            <!-- Baris 1: Platinum Sponsor (2 Besar) -->
-            <div class="w-full">
-              <h4 class="text-sm font-bold text-gray-400 tracking-widest uppercase mb-8">Platinum Sponsor</h4>
-              <div class="flex flex-wrap justify-center gap-10 md:gap-20">
+            <div v-for="(tier, idx) in sponsorTiers" :key="idx" class="w-full">
+              <h4 :class="['font-bold tracking-widest uppercase mb-6', tier.titleClass]">{{ tier.name }} Sponsor</h4>
+              <div :class="['flex flex-wrap justify-center', tier.gapClass]">
                  <component 
                     :is="sponsor.is_placeholder ? 'div' : 'a'" 
-                    v-for="(sponsor, index) in platinumSponsors" 
-                    :key="'plat-'+index"
+                    v-for="(sponsor, index) in tier.data" 
+                    :key="tier.name + '-' + index"
                     :href="!sponsor.is_placeholder ? (sponsor.sponsor_promo_link || route('sponsor.packages')) : undefined" 
                     :target="!sponsor.is_placeholder && sponsor.sponsor_promo_link ? '_blank' : undefined"
                     class="group flex flex-col items-center"
                     :class="{'cursor-default': sponsor.is_placeholder}"
                  >
-                    <img :src="sponsor.logo" :alt="sponsor.name" class="w-40 md:w-56 h-24 md:h-32 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" :class="{'opacity-50': sponsor.is_placeholder}" />
-                    <span class="mt-4 text-sm font-bold text-gray-800" :class="{'text-gray-400': sponsor.is_placeholder}">{{ sponsor.name }}</span>
+                    <img :src="sponsor.logo" :alt="sponsor.name" :class="['object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md', tier.imgClass, {'opacity-50': sponsor.is_placeholder}]" />
+                    <span :class="['mt-4 font-bold', tier.textClass, {'text-gray-400': sponsor.is_placeholder}]">{{ sponsor.name }}</span>
                  </component>
               </div>
             </div>
-
-            <!-- Baris 2: Gold Sponsor (3 Sedang) -->
-            <div class="w-full">
-              <h4 class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-6">Gold Sponsor</h4>
-              <div class="flex flex-wrap justify-center gap-8 md:gap-16">
-                 <component 
-                    :is="sponsor.is_placeholder ? 'div' : 'a'" 
-                    v-for="(sponsor, index) in goldSponsors" 
-                    :key="'gold-'+index"
-                    :href="!sponsor.is_placeholder ? (sponsor.sponsor_promo_link || route('sponsor.packages')) : undefined" 
-                    :target="!sponsor.is_placeholder && sponsor.sponsor_promo_link ? '_blank' : undefined"
-                    class="group flex flex-col items-center"
-                    :class="{'cursor-default': sponsor.is_placeholder}"
-                 >
-                    <img :src="sponsor.logo" :alt="sponsor.name" class="w-32 md:w-40 h-20 md:h-24 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" :class="{'opacity-50': sponsor.is_placeholder}" />
-                    <span class="mt-3 text-sm font-bold text-gray-700" :class="{'text-gray-400': sponsor.is_placeholder}">{{ sponsor.name }}</span>
-                 </component>
-              </div>
-            </div>
-
-            <!-- Baris 3: Silver Sponsor (3 Kecil) -->
-            <div class="w-full">
-              <h4 class="text-xs font-bold text-gray-400 tracking-widest uppercase mb-6">Silver Sponsor</h4>
-              <div class="flex flex-wrap justify-center gap-6 md:gap-12">
-                 <component 
-                    :is="sponsor.is_placeholder ? 'div' : 'a'" 
-                    v-for="(sponsor, index) in silverSponsors" 
-                    :key="'silv-'+index"
-                    :href="!sponsor.is_placeholder ? (sponsor.sponsor_promo_link || route('sponsor.packages')) : undefined" 
-                    :target="!sponsor.is_placeholder && sponsor.sponsor_promo_link ? '_blank' : undefined"
-                    class="group flex flex-col items-center"
-                    :class="{'cursor-default': sponsor.is_placeholder}"
-                 >
-                    <img :src="sponsor.logo" :alt="sponsor.name" class="w-24 md:w-32 h-16 md:h-20 object-contain grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110 drop-shadow-sm group-hover:drop-shadow-md" :class="{'opacity-50': sponsor.is_placeholder}" />
-                    <span class="mt-2 text-xs font-bold text-gray-600" :class="{'text-gray-400': sponsor.is_placeholder}">{{ sponsor.name }}</span>
-                 </component>
-              </div>
-            </div>
-
          </div>
       </div>
     </div>
@@ -236,5 +167,45 @@ const padSponsors = (arr, minLength) => {
 const platinumSponsors = computed(() => padSponsors(props.sponsors?.platinum, 2));
 const goldSponsors = computed(() => padSponsors(props.sponsors?.gold, 3));
 const silverSponsors = computed(() => padSponsors(props.sponsors?.silver, 3));
+
+const orgStats = [
+  { value: '200+', label: 'Anggota Aktif' },
+  { value: '50+', label: 'Event Per Tahun' },
+  { value: '15+', label: 'Tahun Berdiri' },
+  { value: '100+', label: 'Proyek Kolaborasi' },
+];
+
+const programs = [
+  { id: '01', title: 'Seminar & Workshop', desc: 'Program edukasi profesional untuk mengembangkan kompetensi desainer interior melalui seminar, workshop, dan pelatihan berkala.' },
+  { id: '02', title: 'Kompetisi Desain', desc: 'Ajang kompetisi desain interior tingkat regional dan nasional untuk menunjukkan kreativitas dan inovasi anggota.' },
+  { id: '03', title: 'Networking & Kolaborasi', desc: 'Mempertemukan desainer, arsitek, kontraktor, dan supplier dalam event networking dan pameran industri.' },
+];
+
+const sponsorTiers = computed(() => [
+  {
+    name: 'Platinum',
+    data: platinumSponsors.value,
+    titleClass: 'text-sm text-gray-400',
+    gapClass: 'gap-10 md:gap-20',
+    imgClass: 'w-40 md:w-56 h-24 md:h-32',
+    textClass: 'text-sm text-gray-800'
+  },
+  {
+    name: 'Gold',
+    data: goldSponsors.value,
+    titleClass: 'text-xs text-gray-400',
+    gapClass: 'gap-8 md:gap-16',
+    imgClass: 'w-32 md:w-40 h-20 md:h-24',
+    textClass: 'text-sm text-gray-700'
+  },
+  {
+    name: 'Silver',
+    data: silverSponsors.value,
+    titleClass: 'text-xs text-gray-400',
+    gapClass: 'gap-6 md:gap-12',
+    imgClass: 'w-24 md:w-32 h-16 md:h-20',
+    textClass: 'text-xs text-gray-600'
+  }
+]);
 
 </script>

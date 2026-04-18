@@ -3,23 +3,6 @@
         <Head title="Pendaftaran SKA - HDII JATIM" />
         <div class="py-4 sm:py-8 bg-gray-50 min-h-screen">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Flash Message -->
-                <div
-                    v-if="$page.props.flash.success"
-                    class="mb-6 p-4 rounded-md bg-green-50 border border-green-200"
-                >
-                    <p class="text-sm font-medium text-green-800">
-                        {{ $page.props.flash.success }}
-                    </p>
-                </div>
-                <div
-                    v-if="$page.props.flash.error"
-                    class="mb-6 p-4 rounded-md bg-red-50 border border-red-200"
-                >
-                    <p class="text-sm font-medium text-red-800">
-                        {{ $page.props.flash.error }}
-                    </p>
-                </div>
 
                 <!-- Header Dashboard -->
                 <div class="mb-8">
@@ -33,11 +16,7 @@
                         memenuhi persyaratan.
                     </p>
                 </div>
-
-                <!-- Navigation Tabs -->
-                <MemberTabs />
-
-                <!-- SKA Registration Content -->
+<!-- SKA Registration Content -->
                 <div class="max-w-3xl mx-auto">
                     <Card class="p-8">
                         <div class="flex items-center mb-6 border-b pb-4">
@@ -296,7 +275,6 @@
 import { ref } from "vue";
 import { Head, Link, useForm } from "@inertiajs/vue3";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import MemberTabs from "@/Components/MemberTabs.vue";
 import Card from "@/Components/Card.vue";
 import Button from "@/Components/Button.vue";
 

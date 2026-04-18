@@ -18,13 +18,6 @@
            <p class="mt-2 text-sm text-gray-600">Informasi profil lengkap dan pengaturan hak akses pengguna.</p>
         </div>
 
-        <div v-if="$page.props.flash && $page.props.flash.success" class="mb-8 p-4 bg-green-50 rounded-md border border-green-200">
-           <p class="text-sm font-medium text-green-800">{{ $page.props.flash.success }}</p>
-        </div>
-        <div v-if="$page.props.flash && $page.props.flash.error" class="mb-8 p-4 bg-red-50 rounded-md border border-red-200">
-           <p class="text-sm font-medium text-red-800">{{ $page.props.flash.error }}</p>
-        </div>
-
         <div class="space-y-6">
            <!-- Main Info Card -->
            <Card class="p-8 shadow-sm border-t-4" :class="themeClass">

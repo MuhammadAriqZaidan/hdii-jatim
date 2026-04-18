@@ -15,9 +15,6 @@
 
         <form @submit.prevent="submit" class="space-y-6">
           <Card class="p-8 shadow-xl border-t-4 border-[#2264EB] rounded-2xl">
-            <div v-if="$page.props.flash && $page.props.flash.success" class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm font-bold">
-               {{ $page.props.flash.success }}
-            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               

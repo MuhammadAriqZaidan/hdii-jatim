@@ -8,21 +8,13 @@
           <p class="text-xl text-gray-600 max-w-3xl mx-auto">Tingkatkan visibilitas merek Anda dengan menjadi partner strategis dalam kegiatan pengembangan profesi dan kompetisi HDII Jawa Timur.</p>
         </div>
 
-        <!-- Navigation Tabs -->
-        <SponsorNavTabs />
-
-        <!-- Error Flash Messages -->
-        <div v-if="$page.props.flash && $page.props.flash.error" class="mb-6 p-4 rounded-md bg-red-50 border border-red-200 text-center">
-            <p class="text-sm font-medium text-red-800">{{ $page.props.flash.error }}</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8">
           <!-- Silver Package -->
-          <Card class="flex flex-col border-t-8 border-gray-400 p-8 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl" :class="{'opacity-75': isPackageActive && currentTier !== 'silver'}">
+          <Card class="flex flex-col border-t-8 border-gray-400 p-6 xl:p-8 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl" :class="{'opacity-75': isPackageActive && currentTier !== 'silver'}">
             <h2 class="text-2xl font-bold text-center text-gray-900 mb-2">SILVER</h2>
             <p class="text-center text-gray-500 mb-6 font-medium">Cocok untuk exposure event spesifik</p>
             <div class="text-center mb-8">
-              <span class="text-4xl font-extrabold text-gray-900">Rp 5.000.000</span>
+              <span class="text-2xl xl:text-4xl font-extrabold text-gray-900 tracking-tighter whitespace-nowrap">Rp 5.000.000</span>
             </div>
             <ul class="space-y-4 mb-8 flex-grow">
               <li class="flex items-start text-sm">
@@ -51,14 +43,14 @@
           </Card>
 
           <!-- Gold Package -->
-          <Card class="flex flex-col border-t-8 border-yellow-400 p-8 relative transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl shadow-xl shadow-yellow-100 ring-2 ring-yellow-400" :class="{'opacity-75': isPackageActive && currentTier === 'gold'}">
+          <Card class="flex flex-col border-t-8 border-yellow-400 p-6 xl:p-8 relative transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl shadow-xl shadow-yellow-100 ring-2 ring-yellow-400" :class="{'opacity-75': isPackageActive && currentTier === 'gold'}">
             <div class="absolute top-5 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              <span class="bg-yellow-400 text-yellow-900 text-xs font-bold uppercase py-1 px-3 rounded-full tracking-wide">Paling Populer</span>
+              <span class="bg-yellow-400 text-yellow-900 text-[10px] sm:text-xs font-bold uppercase py-1 px-3 rounded-full tracking-wide whitespace-nowrap">Paling Populer</span>
             </div>
             <h2 class="text-2xl font-bold text-center text-gray-900 mb-2 mt-2">GOLD</h2>
             <p class="text-center text-gray-500 mb-6 font-medium">Partnership eksklusif untuk brand awareness maksimal</p>
             <div class="text-center mb-8">
-              <span class="text-4xl font-extrabold text-gray-900">Rp 15.000.000</span>
+              <span class="text-2xl xl:text-4xl font-extrabold text-gray-900 tracking-tighter whitespace-nowrap">Rp 15.000.000</span>
             </div>
             <ul class="space-y-4 mb-8 flex-grow">
               <li class="flex items-start text-sm">
@@ -91,11 +83,11 @@
           </Card>
 
           <!-- Platinum Package -->
-          <Card class="flex flex-col border-t-8 border-[#2264EB] p-8 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl" :class="{'opacity-75': isPackageActive && currentTier === 'platinum'}">
+          <Card class="flex flex-col border-t-8 border-[#2264EB] p-6 xl:p-8 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl" :class="{'opacity-75': isPackageActive && currentTier === 'platinum'}">
             <h2 class="text-2xl font-bold text-center text-gray-900 mb-2">PLATINUM</h2>
             <p class="text-center text-gray-500 mb-6 font-medium">Kolaborasi utama tahunan bersama HDII Jatim</p>
             <div class="text-center mb-8">
-              <span class="text-4xl font-extrabold text-gray-900">Rp 35.000.000</span>
+              <span class="text-2xl xl:text-4xl font-extrabold text-gray-900 tracking-tighter whitespace-nowrap">Rp 35.000.000</span>
             </div>
             <ul class="space-y-4 mb-8 flex-grow">
               <li class="flex items-start text-sm">
@@ -137,7 +129,6 @@
 import { computed } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import SponsorNavTabs from '@/Components/Sponsor/SponsorNavTabs.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
 

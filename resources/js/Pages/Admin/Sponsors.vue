@@ -10,11 +10,7 @@
           </h2>
           <p class="mt-2 text-sm text-gray-600">Daftar semua partner sponsor beserta status langganan paket dan histori partisipasi event.</p>
         </div>
-
-        <!-- Navigation Tabs -->
-        <AdminNavTabs />
-
-        <!-- Search Bar -->
+<!-- Search Bar -->
         <div class="mb-6">
           <div class="relative rounded-md shadow-sm max-w-lg">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
@@ -123,7 +119,6 @@
 import { ref, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import AdminNavTabs from '@/Components/Admin/AdminNavTabs.vue';
 import Card from '@/Components/Card.vue';
 
 const props = defineProps({

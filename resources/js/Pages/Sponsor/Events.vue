@@ -11,13 +11,6 @@
           </div>
         </div>
 
-        <!-- Navigation Tabs -->
-        <SponsorNavTabs />
-
-        <div v-if="$page.props.flash && $page.props.flash.success" class="mb-8 p-4 bg-green-50 rounded-md border border-green-200">
-           <p class="text-sm font-medium text-green-800">{{ $page.props.flash.success }}</p>
-        </div>
-
         <!-- Filter Tab -->
         <div class="mb-8 border-b border-gray-200">
           <nav class="-mb-px flex space-x-8" aria-label="Tabs">
@@ -89,7 +82,6 @@
 import { ref, computed } from 'vue';
 import { Head, Link, usePage, useForm } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import SponsorNavTabs from '@/Components/Sponsor/SponsorNavTabs.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
 

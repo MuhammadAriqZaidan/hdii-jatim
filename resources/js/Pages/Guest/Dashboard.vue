@@ -4,7 +4,6 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import Card from '@/Components/Card.vue';
 import Button from '@/Components/Button.vue';
-import GuestNavTabs from '@/Components/Guest/GuestNavTabs.vue';
 
 const props = defineProps({
     events: Array,
@@ -36,11 +35,7 @@ const daysLeft = computed(() => {
                     </h2>
                     <p class="mt-2 text-sm text-gray-600">Kelola data diri Anda dan telusuri event terbaru di sini.</p>
                 </div>
-
-                <!-- Navigation Tabs -->
-                <GuestNavTabs />
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
                     <!-- Profile Info -->
                     <div class="lg:col-span-2 space-y-6">
                         <Card class="p-6 border-t-4 border-[#2264EB] shadow-sm">

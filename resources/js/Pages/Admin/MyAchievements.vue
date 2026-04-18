@@ -3,15 +3,6 @@
         <Head title="Riwayat Partisipasi - HDII JATIM" />
         <div class="py-4 sm:py-8 bg-gray-50 min-h-screen">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Flash Message -->
-                <div
-                    v-if="$page.props.flash.success"
-                    class="mb-6 p-4 rounded-md bg-green-50 border border-green-200"
-                >
-                    <p class="text-sm font-medium text-green-800">
-                        {{ $page.props.flash.success }}
-                    </p>
-                </div>
 
                 <!-- Header Dashboard -->
                 <div class="mb-8">
@@ -25,11 +16,7 @@
                         HDII.
                     </p>
                 </div>
-
-                <!-- Navigation Tabs -->
-                <AdminNavTabs />
-
-                <!-- Achievements Content -->
+<!-- Achievements Content -->
                 <div>
                     <div class="flex justify-between items-center mb-6">
                         <h3 class="text-xl font-bold text-gray-900">
@@ -167,7 +154,6 @@
 <script setup>
 import { Head, Link } from "@inertiajs/vue3";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
-import AdminNavTabs from "@/Components/Admin/AdminNavTabs.vue";
 import Card from "@/Components/Card.vue";
 
 const props = defineProps({
